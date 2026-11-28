@@ -67,6 +67,7 @@ public static class ConstructionKitConnectorValidator
 
         int compatiblePairs = 0;
         int candidatePairs = 0;
+        List<string> compatiblePairExamples = new List<string>();
         for (int i = 0; i < connectors.Count; i++)
         {
             for (int j = i + 1; j < connectors.Count; j++)
@@ -80,7 +81,18 @@ public static class ConstructionKitConnectorValidator
                 if (ConstructionKitConnector.AreCompatible(
                     a.connectorType, a.profile, a.dimensions,
                     b.connectorType, b.profile, b.dimensions, DimensionTolerance))
+                {
                     compatiblePairs++;
+                    if (compatiblePairExamples.Count < 40)
+                    {
+                        compatiblePairExamples.Add(
+                            a.moduleId + " [" + a.connectorId + "] <-> "
+                            + b.moduleId + " [" + b.connectorId + "]"
+                            + " (" + a.connectorType + ", "
+                            + a.dimensions.x.ToString("0.##") + " x "
+                            + a.dimensions.y.ToString("0.##") + " m)");
+                    }
+                }
             }
         }
 
@@ -110,6 +122,14 @@ public static class ConstructionKitConnectorValidator
             report.AppendLine("WARNINGS");
             for (int i = 0; i < warnings.Count; i++)
                 report.AppendLine("- " + warnings[i]);
+            report.AppendLine();
+        }
+
+        if (compatiblePairExamples.Count > 0)
+        {
+            report.AppendLine("COMPATIBLE PAIR EXAMPLES (up to 40)");
+            for (int i = 0; i < compatiblePairExamples.Count; i++)
+                report.AppendLine("- " + compatiblePairExamples[i]);
         }
 
         EnsureReportsFolder();
@@ -159,6 +179,14 @@ public static class ConstructionKitConnectorValidator
 
         string[] declaredIds = module.ConnectorIds ?? new string[0];
         HashSet<string> seenIds = new HashSet<string>();
+        HashSet<string> declaredIdsSeen = new HashSet<string>();
+        for (int i = 0; i < declaredIds.Length; i++)
+        {
+            if (string.IsNullOrEmpty(declaredIds[i]))
+                errors.Add(path + ": module metadata contains an empty connector ID.");
+            else if (!declaredIdsSeen.Add(declaredIds[i]))
+                errors.Add(path + ": module metadata contains duplicate connector ID '" + declaredIds[i] + "'.");
+        }
 
         foreach (ConstructionKitConnector connector in moduleConnectors)
         {
