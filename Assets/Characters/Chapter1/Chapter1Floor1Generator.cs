@@ -47,6 +47,7 @@ public class Chapter1Floor1Generator : MonoBehaviour
         Material props = CreateMaterial("Megastructure_Props", MeralgorePalette.Props);
         Material signal = CreateMaterial("Megastructure_Signal", MeralgorePalette.Signal);
         Material boss = CreateMaterial("Megastructure_Boss", MeralgorePalette.Boss);
+        Material glow = CreateEmissiveMaterial("Megastructure_Cold_Glow", MeralgorePalette.MainRoute, 1.35f);
 
         int maxRow = 0;
         foreach (FloorMapNode node in nodes)
@@ -57,7 +58,8 @@ public class Chapter1Floor1Generator : MonoBehaviour
             new Vector3(0f, -0.5f, maxRow * RowSpacing * 0.5f),
             new Vector3(LaneSpacing * 2f + LocationWidth + 30f, 1f, floorLength), floor);
 
-        CreateMegastructureBackdrop(transform, maxRow, walls, structure, random);
+        CreateMegastructureBackdrop(transform, maxRow, walls, structure, glow, random);
+        CreateAtmosphere(maxRow);
 
         var roomObjects = new Transform[nodes.Count];
         var roomComponents = new FloorMapRoom[nodes.Count];
@@ -143,8 +145,8 @@ public class Chapter1Floor1Generator : MonoBehaviour
         System.Random random)
     {
         // Encounter territories are logical trigger volumes over one continuous physical floor.
-        CreateCube(room, "Territory_Route_Marker", new Vector3(0f, 0.08f, 0f),
-            new Vector3(10f, 0.12f, LocationDepth - 12f), route);
+        CreateCube(room, "Territory_Route_Marker", new Vector3(0f, 0.035f, 0f),
+            new Vector3(2.4f, 0.07f, LocationDepth - 18f), route);
         CreateOpenTerritoryArchitecture(room, node, structure, props, random);
         CreateTerritoryIdentity(room, node, route, signal: props);
     }
@@ -170,6 +172,9 @@ public class Chapter1Floor1Generator : MonoBehaviour
             float x = side * 53f;
             CreateCube(room, side < 0 ? "West_Transit_Deck" : "East_Transit_Deck",
                 new Vector3(x, 12f, 0f), new Vector3(28f, 1.2f, 190f), structure);
+            GameObject deckLight = CreateCube(room, side < 0 ? "West_Deck_Light" : "East_Deck_Light",
+                new Vector3(x, 12.68f, 0f), new Vector3(0.28f, 0.12f, 176f), glow);
+            DisableCollider(deckLight);
             CreateRampBetween(room, side < 0 ? "West_Access_Ramp" : "East_Access_Ramp",
                 new Vector3(side * 13f, 0.4f, -72f),
                 new Vector3(side * 53f, 12f, -18f), 18f, structure);
@@ -204,16 +209,20 @@ public class Chapter1Floor1Generator : MonoBehaviour
                 break;
         }
 
-        // Massive supports rise well above the playable deck.
+        // Massive supports rise well above the playable deck and visually connect to the upper void.
         for (int side = -1; side <= 1; side += 2)
         {
             for (int depth = -1; depth <= 1; depth += 2)
             {
-                float x = side * 69f;
-                float z = depth * 57f;
+                float x = side * 82f;
+                float z = depth * 76f;
                 CreateCube(room, $"Megastructure_Pylon_{side}_{depth}",
-                    new Vector3(x, 34f, z), new Vector3(7f, 68f, 7f), structure);
+                    new Vector3(x, 48f, z), new Vector3(11f, 96f, 11f), structure);
             }
+
+            // High side girders frame the space without roofing over the combat area.
+            CreateCube(room, side < 0 ? "West_Upper_Girder" : "East_Upper_Girder",
+                new Vector3(side * 82f, 96f, 0f), new Vector3(11f, 5f, 184f), structure);
         }
 
         // Suspended machinery overhead. Deliberately discontinuous: never cap the whole arena.
@@ -240,9 +249,33 @@ public class Chapter1Floor1Generator : MonoBehaviour
     }
 
     private void CreateMegastructureBackdrop(
-        Transform parent, int maxRow, Material walls, Material structure, System.Random random)
+        Transform parent, int maxRow, Material walls, Material structure, Material glow, System.Random random)
     {
         float runLength = maxRow * RowSpacing;
+
+        // Mid-distance architecture creates a readable second spatial plane.
+        // Keep every large silhouette outside the playable bounds so it never feels like a wall around the arena.
+        for (int i = 0; i < 14; i++)
+        {
+            int side = i % 2 == 0 ? -1 : 1;
+            float progress = i / 13f;
+            float z = -140f + (runLength + 280f) * progress + random.Next(-55, 56);
+            float x = side * random.Next(345, 455);
+            float height = random.Next(150, 330);
+            float width = random.Next(18, 38);
+            GameObject monolith = CreateCube(parent, $"Midground_Monolith_{i:00}",
+                new Vector3(x, height * 0.5f, z),
+                new Vector3(width, height, random.Next(55, 115)), i % 3 == 0 ? walls : structure);
+            DisableCollider(monolith);
+
+            if (i % 2 == 0)
+            {
+                GameObject signalSpine = CreateCube(parent, $"Midground_Signal_Spine_{i:00}",
+                    new Vector3(x - side * (width * 0.5f + 0.2f), height * 0.55f, z),
+                    new Vector3(0.45f, height * 0.72f, 1.1f), glow);
+                DisableCollider(signalSpine);
+            }
+        }
 
         // A continuous skyline begins far beyond the playable perimeter and follows the whole floor.
         for (int i = 0; i < 22; i++)
@@ -283,6 +316,11 @@ public class Chapter1Floor1Generator : MonoBehaviour
                 new Vector3(random.Next(1100, 1650), random.Next(10, 22), random.Next(24, 44)), structure);
             bridge.transform.localRotation = Quaternion.Euler(0f, random.Next(-5, 6), 0f);
             DisableCollider(bridge);
+
+            GameObject bridgeSignal = CreateCube(parent, $"Distant_Transit_Span_Light_{i:00}",
+                new Vector3(0f, y - 5.8f, z),
+                new Vector3(900f, 0.35f, 0.55f), glow);
+            DisableCollider(bridgeSignal);
         }
 
         for (int i = 0; i < 5; i++)
@@ -335,6 +373,71 @@ public class Chapter1Floor1Generator : MonoBehaviour
         FloorMapLink gate = gateObject.AddComponent<FloorMapLink>();
         rooms[fromNode.Id].AddLink(gate);
         rooms[toNode.Id].AddLink(gate);
+    }
+
+    private Material CreateEmissiveMaterial(string materialName, Color color, float intensity)
+    {
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+        if (shader == null)
+            return null;
+
+        var material = new Material(shader) { name = materialName };
+        if (material.HasProperty("_BaseColor"))
+            material.SetColor("_BaseColor", color);
+        if (material.HasProperty("_Color"))
+            material.SetColor("_Color", color);
+        if (material.HasProperty("_EmissionColor"))
+        {
+            material.SetColor("_EmissionColor", color * intensity);
+            material.EnableKeyword("_EMISSION");
+        }
+
+        _materials.Add(material);
+        return material;
+    }
+
+    private void CreateAtmosphere(int maxRow)
+    {
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = new Color(0.31f, 0.35f, 0.37f, 1f);
+        RenderSettings.fogDensity = 0.00115f;
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.ambientLight = new Color(0.19f, 0.22f, 0.24f, 1f);
+        RenderSettings.ambientIntensity = 1f;
+        RenderSettings.reflectionIntensity = 0.18f;
+
+        var lightingRoot = new GameObject("Megastructure_Atmospheric_Lighting");
+        lightingRoot.transform.SetParent(transform, false);
+
+        var keyObject = new GameObject("Distant_Diffuse_Key_Light");
+        keyObject.transform.SetParent(lightingRoot.transform, false);
+        keyObject.transform.localRotation = Quaternion.Euler(32f, -28f, 0f);
+        Light keyLight = keyObject.AddComponent<Light>();
+        keyLight.type = LightType.Directional;
+        keyLight.color = new Color(0.72f, 0.81f, 0.86f);
+        keyLight.intensity = 0.55f;
+        keyLight.shadows = LightShadows.None;
+        RenderSettings.sun = keyLight;
+
+        int lightCount = Mathf.Max(4, maxRow + 1);
+        for (int i = 0; i < lightCount; i++)
+        {
+            float z = i * RowSpacing + RowSpacing * 0.5f;
+            float side = i % 2 == 0 ? -1f : 1f;
+            var lightObject = new GameObject($"Cold_Ambient_Source_{i:00}");
+            lightObject.transform.SetParent(lightingRoot.transform, false);
+            lightObject.transform.localPosition = new Vector3(side * 112f, 58f, z);
+
+            Light areaLight = lightObject.AddComponent<Light>();
+            areaLight.type = LightType.Point;
+            areaLight.color = new Color(0.62f, 0.82f, 0.79f);
+            areaLight.intensity = 950f;
+            areaLight.range = 145f;
+            areaLight.shadows = LightShadows.None;
+        }
     }
 
     private Material CreateMaterial(string materialName, Color color)
