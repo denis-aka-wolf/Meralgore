@@ -83,7 +83,9 @@ public sealed class ConstructionKitExpansionBuilder : EditorWindow
         new Part("SIGN_02_DIRECTION","SIGNAGE","Industrial directional sign panel",new Vector3(4,2,.4f),Kind.Sign,1)
     };
 
-    private static void Generate()
+    internal static void RebuildGeneratedAssets() => Generate(true, false);
+
+    private static void Generate(bool forceRebuild = false, bool showDialog = true)
     {
         EnsureFolders();
         var window=CreateInstance<ConstructionKitExpansionBuilder>();
@@ -92,7 +94,7 @@ public sealed class ConstructionKitExpansionBuilder : EditorWindow
         foreach(Part part in Parts())
         {
             string path=Prefabs+"/"+part.id+".prefab";
-            if(AssetDatabase.LoadAssetAtPath<GameObject>(path)!=null){skipped++;continue;}
+            if(!forceRebuild && AssetDatabase.LoadAssetAtPath<GameObject>(path)!=null){skipped++;continue;}
             window.CreatePrefab(part,path); created++;
         }
         window.CreatePreview();
