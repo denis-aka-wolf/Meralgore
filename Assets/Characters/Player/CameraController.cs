@@ -28,6 +28,12 @@ public class CameraController : MonoBehaviour
     {
         cam = GetComponent<CinemachineCamera>();
 
+        // Cinemachine writes this lens to the output camera, so extend the virtual
+        // camera as well as the physical camera configured by the level generator.
+        LensSettings lens = cam.Lens;
+        lens.FarClipPlane = Mathf.Max(lens.FarClipPlane, 4000f);
+        cam.Lens = lens;
+
         originalFOV = cam.Lens.FieldOfView;
         targetFOV = cam.Lens.FieldOfView + offsetFOV;
     }
