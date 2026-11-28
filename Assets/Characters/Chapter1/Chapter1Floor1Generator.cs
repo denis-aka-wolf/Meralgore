@@ -343,7 +343,7 @@ public class Chapter1Floor1Generator : MonoBehaviour
     {
         const float fenceHeight = 5.5f;
         const float sideInset = 1.5f;
-        const float barSpacing = 2.5f;
+        const float barSpacing = 1.25f;
         const float postSpacing = 12f;
         const float railThickness = 0.42f;
 
@@ -376,7 +376,7 @@ public class Chapter1Floor1Generator : MonoBehaviour
             {
                 float z = minZ + Mathf.Min(i * barSpacing, sideLength);
                 AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
-                    new Vector3(0.24f, fenceHeight - 0.8f, 0.24f));
+                    new Vector3(0.24f, fenceHeight - 0.8f, 0.8f));
             }
 
             int postCount = Mathf.CeilToInt(sideLength / postSpacing);
@@ -403,7 +403,7 @@ public class Chapter1Floor1Generator : MonoBehaviour
             {
                 float x = minX + Mathf.Min(i * barSpacing, endLength);
                 AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
-                    new Vector3(0.24f, fenceHeight - 0.8f, 0.24f));
+                    new Vector3(0.8f, fenceHeight - 0.8f, 0.24f));
             }
 
             int postCount = Mathf.CeilToInt(endLength / postSpacing);
