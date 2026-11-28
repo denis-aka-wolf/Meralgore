@@ -11,7 +11,7 @@ public static class ConstructionKitRebuildCommand
     private const string Root = "Assets/METALGORE/ConstructionKit/Generated";
     private const string BackupRoot = Root + "/RebuildBackups";
 
-    [MenuItem("Tools/METALGORE/Construction Kit/Rebuild Construction Kit")]
+    [MenuItem("Tools/METALGORE/Construction Kit/Rebuild Complete Kit")]
     private static void Rebuild()
     {
         if (!EditorUtility.DisplayDialog(
