@@ -402,10 +402,12 @@ public class Chapter1Floor1Generator : MonoBehaviour
 
     private void CreateAtmosphere(int maxRow)
     {
+        // Cold atmospheric perspective: preserve the near combat space and
+        // progressively dissolve the middle and far architectural layers.
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;
-        RenderSettings.fogColor = new Color(0.31f, 0.35f, 0.37f, 1f);
-        RenderSettings.fogDensity = 0.00115f;
+        RenderSettings.fogColor = new Color(0.34f, 0.38f, 0.40f, 1f);
+        RenderSettings.fogDensity = 0.00165f;
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.19f, 0.22f, 0.24f, 1f);
         RenderSettings.ambientIntensity = 1f;
