@@ -348,3 +348,38 @@ Run `Tools → METALGORE → Construction Kit → Rebuild Construction Kit` to r
 
 The validator is a structural metadata and bounds check, not a complete geometric mating simulation. It does not prove that two meshes have collision-free contact, that a support can physically carry a load, or that a nominal opening is a real hole. In particular, the existing shaft-collar greybox still needs a genuine opening mesh before it can be considered a valid hollow collar. Pipe and duct modules also still use generic face markers; dedicated end-only ports and elbow-specific interfaces are a later refinement.
 
+
+
+## 19. Interactive Assembly Editor
+
+The Assembly Editor is available at:
+
+`Tools → METALGORE → Construction Kit → Assembly Editor`
+
+It reads module Prefabs directly from `Generated/Prefabs` and uses each Prefab's `ConstructionKitModule` metadata to build a searchable catalogue grouped by family. Newly generated modules appear after refreshing the catalogue.
+
+### Scene placement
+
+- Create or assign a scene-level Assembly Root to collect placed modules.
+- Select a module from the catalogue and activate Scene Placement.
+- Click a collider surface to place the module at the hit point. If no collider is hit, placement falls back to the world ground plane at Y = 0.
+- Rotate free placement in 90-degree increments with Q/E or the rotation buttons.
+- Press Escape to leave placement mode.
+- Unity Undo/Redo tracks module creation and parenting under the active Assembly Root.
+
+### Connector snapping
+
+To snap a new module to an existing one:
+
+1. Select the target `ConstructionKitConnector` marker GameObject in the Hierarchy.
+2. Keep `Snap to selected Connector when compatible` enabled.
+3. Choose a module and activate Scene Placement.
+4. The editor finds the first compatible connector on the source Prefab and uses `TryGetSnapPose` to align the connector frames.
+
+An incompatible selected connector blocks placement and reports the reason in the Scene view rather than silently placing the module without a snap.
+
+### Saving
+
+Use `Save Assembly Prefab` to save the assigned scene root as a reusable Prefab. The default destination is `Generated/Assemblies`, but another project location can be selected. The scene root remains in the scene after saving.
+
+The first Assembly Editor pass provides catalogue browsing, surface placement, connector-to-connector snapping, 90-degree free rotation, assembly grouping, Undo/Redo and Prefab saving. It does not yet provide a rendered ghost preview, automatic collision/intersection solving, multi-connector alignment, graph-wide validation, or in-window deletion/duplication controls. These are follow-up improvements after validating the basic authoring loop in Unity.
