@@ -22,13 +22,15 @@ public static class ConstructionKitRebuildCommand
             "Create Backup & Rebuild", "Cancel"))
             return;
 
-        string backupPath = BackupRoot + "/Backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        string backupFolderName = "Backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        string backupPath = BackupRoot + "/" + backupFolderName;
         try
         {
+            EnsureFolder("Assets", "METALGORE");
             EnsureFolder("Assets/METALGORE", "ConstructionKit");
             EnsureFolder("Assets/METALGORE/ConstructionKit", "Generated");
             EnsureFolder(Root, "RebuildBackups");
-            EnsureFolder(BackupRoot, "Backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+            EnsureFolder(BackupRoot, backupFolderName);
             BackupGeneratedAssets(backupPath);
 
             // v0.1 creates/updates the five shared materials and the base catalogue.
