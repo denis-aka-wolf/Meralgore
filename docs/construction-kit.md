@@ -294,3 +294,57 @@ Before changing anything, the command copies all existing Prefabs and Materials 
 Files with custom names are not deleted or overwritten. However, edits made directly to a standard generated Prefab or shared generated Material are replaced by the generator; use the timestamped backup to recover a previous version. The rebuild is not transactional: if a generator throws after earlier stages have completed, the backup remains available and some standard assets may already have been updated.
 
 The command source is `Assets/METALGORE/ConstructionKit/Editor/ConstructionKitRebuildCommand.cs`. Generated assets and backups are created by Unity Editor, not by the repository commit. After running the command, inspect both preview assemblies, review the Console, and validate geometry, colliders and connector mating in Unity.
+
+## 18. Connector standardization and validation v0.4
+
+v0.4 replaces nominal-size connector placement with geometry-derived interface markers.
+
+### Connector authoring
+
+`ConstructionKitConnectorAuthoring` is an Editor-side authoring helper shared by the v0.1, v0.2 and v0.3 generators. It calculates a root-local bounds from the transformed mesh bounds and places each requested face connector at the corresponding outer boundary:
+
+- `NORTH` / `SOUTH`: center of the positive/negative Z face;
+- `EAST` / `WEST`: center of the positive/negative X face;
+- `UP` / `DOWN`: center of the positive/negative Y face.
+
+The two-dimensional interface size is derived from the actual face extents, not from `ConstructionKitModule.NominalDimensions`. The module metadata receives the exact connector ID list created for that Prefab. Rotated child meshes are included in the bounds calculation.
+
+### Compatibility rules
+
+Connector types are normalized to uppercase. The current compatibility matrix is:
+
+| Type A | Compatible with |
+|---|---|
+| `WALKWAY` | `WALKWAY`, `STRUCTURAL`, `SERVICE` |
+| `STRUCTURAL` | `STRUCTURAL`, `WALKWAY`, `SERVICE` |
+| `SERVICE` | `SERVICE`, `WALKWAY`, `STRUCTURAL` |
+| `PIPE` | `PIPE` only |
+| `DUCT` | `DUCT` only |
+
+Both connectors must also use the same profile and have matching interface dimensions within 0.02 metres per axis. The type matrix deliberately prevents pipes and ducts from snapping to structural or walkway interfaces. A future transition module must provide an explicit interface where different systems meet.
+
+`TryGetSnapPose` now aligns the complete connector frame: forward axes oppose one another and up axes remain aligned. This removes the roll ambiguity left by forward-only alignment.
+
+### Validation
+
+After importing the updated scripts, run:
+
+`Tools → METALGORE → Construction Kit → Validate Connectors v0.4`
+
+The validator scans every Prefab under `Generated/Prefabs` and checks:
+
+- root `ConstructionKitModule` metadata and declared connector IDs;
+- missing and duplicate connector IDs;
+- known connector types, profiles and positive finite dimensions;
+- connector orientation and unit scale;
+- connector placement against the corresponding generated mesh boundary;
+- the number of compatible connector pairs across different modules.
+
+A timestamped text report is written under `Generated/Reports/` and the full report is also sent to the Unity Console.
+
+### Applying v0.4 to generated Prefabs
+
+Run `Tools → METALGORE → Construction Kit → Rebuild Construction Kit` to regenerate the standard v0.1, v0.2 and v0.3 catalogue using geometry-derived connector markers. The existing rebuild backup behavior remains in effect. Standard generated Prefabs are replaced; custom-named Prefabs are preserved.
+
+The validator is a structural metadata and bounds check, not a complete geometric mating simulation. It does not prove that two meshes have collision-free contact, that a support can physically carry a load, or that a nominal opening is a real hole. In particular, the existing shaft-collar greybox still needs a genuine opening mesh before it can be considered a valid hollow collar. Pipe and duct modules also still use generic face markers; dedicated end-only ports and elbow-specific interfaces are a later refinement.
+
