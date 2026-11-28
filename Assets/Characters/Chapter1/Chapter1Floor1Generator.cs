@@ -78,7 +78,7 @@ public class Chapter1Floor1Generator : MonoBehaviour
             _rooms.Add(room);
 
             Material routeMaterial = GetRoomMaterial(node.Type, route, signal, boss);
-            CreateRoomGeometry(roomObject.transform, node, structure, routeMaterial, props, random);
+            CreateRoomGeometry(roomObject.transform, node, structure, routeMaterial, props, glow, random);
         }
 
         for (int i = 0; i < nodes.Count; i++)
@@ -142,17 +142,18 @@ public class Chapter1Floor1Generator : MonoBehaviour
         Material structure,
         Material route,
         Material props,
+        Material glow,
         System.Random random)
     {
         // Encounter territories are logical trigger volumes over one continuous physical floor.
         CreateCube(room, "Territory_Route_Marker", new Vector3(0f, 0.035f, 0f),
             new Vector3(2.4f, 0.07f, LocationDepth - 18f), route);
-        CreateOpenTerritoryArchitecture(room, node, structure, props, random);
+        CreateOpenTerritoryArchitecture(room, node, structure, props, glow, random);
         CreateTerritoryIdentity(room, node, route, signal: props);
     }
 
     private void CreateOpenTerritoryArchitecture(
-        Transform room, FloorMapNode node, Material structure, Material props, System.Random random)
+        Transform room, FloorMapNode node, Material structure, Material props, Material glow, System.Random random)
     {
         // Keep the central combat lane readable and mostly unobstructed.
         for (int i = 0; i < 3; i++)
