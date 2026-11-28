@@ -28,7 +28,7 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
     [MenuItem("Tools/METALGORE/Construction Kit/Greybox Builder")]
     private static void Open() => GetWindow<ConstructionKitGreyboxBuilder>("METALGORE Kit");
 
-    [MenuItem("Tools/METALGORE/Construction Kit/Generate v0.1 Prefabs")]
+    [MenuItem("Tools/METALGORE/Construction Kit/Generate Base Modules")]
     private static void GenerateMenu() => Generate();
 
     private void OnGUI()
