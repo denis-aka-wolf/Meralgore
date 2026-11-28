@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5448783651315074618}
+  - component: {fileID: 600472665994679943}
   m_Layer: 0
   m_Name: CONNECTOR_NORTH
   m_TagString: Untagged
@@ -31,6 +32,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4338451520188752969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &600472665994679943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009152556182586651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a8c7e64b2f49c8a5e3d7f1096b4c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructionKitConnector
+  connectorId: NORTH
+  connectorType: SERVICE
+  profile: RECTANGULAR
+  dimensions: {x: 12, y: 6}
 --- !u!1 &3179334701116073322
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,6 +147,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4336087921378117588}
+  - component: {fileID: 1540233051050869716}
   m_Layer: 0
   m_Name: CONNECTOR_SOUTH
   m_TagString: Untagged
@@ -152,6 +170,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4338451520188752969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1540233051050869716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3262444020150556451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a8c7e64b2f49c8a5e3d7f1096b4c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructionKitConnector
+  connectorId: SOUTH
+  connectorType: SERVICE
+  profile: RECTANGULAR
+  dimensions: {x: 12, y: 6}
 --- !u!1 &3295599548905108777
 GameObject:
   m_ObjectHideFlags: 0
@@ -161,6 +195,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8609299825345347765}
+  - component: {fileID: 5753188365859745499}
   m_Layer: 0
   m_Name: CONNECTOR_WEST
   m_TagString: Untagged
@@ -183,6 +218,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4338451520188752969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5753188365859745499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295599548905108777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a8c7e64b2f49c8a5e3d7f1096b4c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructionKitConnector
+  connectorId: WEST
+  connectorType: SERVICE
+  profile: RECTANGULAR
+  dimensions: {x: 10, y: 6}
 --- !u!1 &3853189182363901030
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,6 +243,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2944705405013682014}
+  - component: {fileID: 375717834995296942}
   m_Layer: 0
   m_Name: CONNECTOR_EAST
   m_TagString: Untagged
@@ -214,6 +266,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4338451520188752969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &375717834995296942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3853189182363901030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a8c7e64b2f49c8a5e3d7f1096b4c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructionKitConnector
+  connectorId: EAST
+  connectorType: SERVICE
+  profile: RECTANGULAR
+  dimensions: {x: 10, y: 6}
 --- !u!1 &3933998431419567917
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,6 +381,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4604387920202918264}
+  - component: {fileID: 3955599150140534857}
   m_Layer: 0
   m_Name: CONNECTOR_DOWN
   m_TagString: Untagged
@@ -335,6 +404,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4338451520188752969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3955599150140534857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5716734266009425843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a8c7e64b2f49c8a5e3d7f1096b4c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructionKitConnector
+  connectorId: DOWN
+  connectorType: SERVICE
+  profile: RECTANGULAR
+  dimensions: {x: 12, y: 10}
 --- !u!1 &5995885728451556494
 GameObject:
   m_ObjectHideFlags: 0
@@ -520,6 +605,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1021824046293698966}
+  - component: {fileID: 8895879733681876902}
   m_Layer: 0
   m_Name: CONNECTOR_UP
   m_TagString: Untagged
@@ -542,3 +628,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4338451520188752969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8895879733681876902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8172638877366140091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1a8c7e64b2f49c8a5e3d7f1096b4c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructionKitConnector
+  connectorId: UP
+  connectorType: SERVICE
+  profile: RECTANGULAR
+  dimensions: {x: 12, y: 10}
