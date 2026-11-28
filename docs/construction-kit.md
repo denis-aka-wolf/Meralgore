@@ -264,3 +264,17 @@ The v0.3 connector foundation adds `ConstructionKitConnector` to connector marke
 The connector contract is a foundation for the upcoming junction-node catalogue and editor assembly workflow. It does not yet provide an interactive scene placement tool or automatically retrofit already-generated Prefab assets. Existing generated assets are not modified by these source changes. The v0.1 generator replaces matching generated Prefabs when run, so do not rerun it on a customized catalogue without backing up those assets. A dedicated non-destructive migration step is required before relying on typed connector checks across previously generated assets.
 
 Connector dimensions are currently derived from nominal module dimensions and are a first-pass mating rule. Before production use, connector placement and mating dimensions must be validated against actual mesh geometry, especially for modules with different pivot conventions or non-rectangular ports.
+
+
+### v0.3 junction generator
+
+Unity menu: `Tools → METALGORE → Construction Kit → Generate Junctions v0.3`.
+
+The command creates up to 12 structural junction Prefabs in the existing `Generated/Prefabs` folder:
+- T, X and corner structural nodes;
+- pillar-to-beam node, pillar footing and pillar cap;
+- bridge transition and cantilever platform node;
+- beam cross, shaft collar and structural transfer node;
+- expansion joint.
+
+Existing Prefabs with matching names are preserved. The generator requires the shared `MKG_Concrete`, `MKG_Steel`, and `MKG_DarkSteel` materials to exist. It adds typed structural connector markers to the generated nodes. This is a first catalogue pass; connector mating dimensions and geometry still require validation in Unity before treating every junction as production-ready.
