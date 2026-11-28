@@ -406,8 +406,14 @@ public class Chapter1Floor1Generator : MonoBehaviour
         // progressively dissolve the middle and far architectural layers.
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;
-        RenderSettings.fogColor = new Color(0.34f, 0.38f, 0.40f, 1f);
-        RenderSettings.fogDensity = 0.00165f;
+        RenderSettings.fogColor = new Color(0.36f, 0.40f, 0.42f, 1f);
+        // Keep the first 60-80 metres readable, then strongly fade distant megastructure.
+        RenderSettings.fogDensity = 0.0028f;
+
+        // The level spans well beyond Unity's common default camera clipping distance.
+        Camera[] sceneCameras = FindObjectsByType<Camera>(FindObjectsSortMode.None);
+        foreach (Camera sceneCamera in sceneCameras)
+            sceneCamera.farClipPlane = Mathf.Max(sceneCamera.farClipPlane, 4000f);
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.19f, 0.22f, 0.24f, 1f);
         RenderSettings.ambientIntensity = 1f;
