@@ -3,10 +3,6 @@ using UnityEngine;
 public class Chapter1Floor1Bootstrap : MonoBehaviour
 {
     [SerializeField] private Transform playerSpawn;
-    [SerializeField] private float fallLimitY = -20f;
-    [SerializeField] private float sideLimit = 310f;
-    [SerializeField] private float backLimitZ = -110f;
-    [SerializeField] private float forwardLimitZ = 1450f;
 
     private Vector3 _spawnPosition;
     private Quaternion _spawnRotation;
@@ -36,24 +32,6 @@ public class Chapter1Floor1Bootstrap : MonoBehaviour
                 return child;
         }
         return null;
-    }
-
-    private void Update()
-    {
-        if (_player == null)
-            return;
-
-        // Bounds are defined in the generator's local space, not at world origin.
-        // This keeps the safety check valid if the floor root is moved or rotated in the scene.
-        Vector3 position = transform.InverseTransformPoint(_player.transform.position);
-        bool outsideMap =
-            position.y < fallLimitY ||
-            Mathf.Abs(position.x) > sideLimit ||
-            position.z < backLimitZ ||
-            position.z > forwardLimitZ;
-
-        if (outsideMap)
-            TeleportPlayerToStart();
     }
 
     private void TeleportPlayerToStart()
