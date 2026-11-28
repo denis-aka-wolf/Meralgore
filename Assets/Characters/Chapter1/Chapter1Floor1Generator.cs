@@ -53,10 +53,13 @@ public class Chapter1Floor1Generator : MonoBehaviour
         foreach (FloorMapNode node in nodes)
             maxRow = Mathf.Max(maxRow, node.Row);
 
+        float floorWidth = LaneSpacing * 2f + LocationWidth + 30f;
         float floorLength = maxRow * RowSpacing + LocationDepth + 30f;
+        float floorCenterZ = maxRow * RowSpacing * 0.5f;
         CreateCube(transform, "Continuous_Combat_Floor",
-            new Vector3(0f, -0.5f, maxRow * RowSpacing * 0.5f),
-            new Vector3(LaneSpacing * 2f + LocationWidth + 30f, 1f, floorLength), floor);
+            new Vector3(0f, -0.5f, floorCenterZ),
+            new Vector3(floorWidth, 1f, floorLength), floor);
+        CreatePlayablePerimeterFence(transform, floorWidth, floorLength, floorCenterZ, structure);
 
         CreateMegastructureBackdrop(transform, maxRow, walls, structure, glow, random);
         CreateAtmosphere(maxRow);
@@ -333,6 +336,131 @@ public class Chapter1Floor1Generator : MonoBehaviour
                 new Vector3(1450f, random.Next(12, 24), random.Next(18, 34)), walls);
             DisableCollider(truss);
         }
+    }
+
+    private static void CreatePlayablePerimeterFence(
+        Transform parent, float floorWidth, float floorLength, float floorCenterZ, Material material)
+    {
+        const float fenceHeight = 5.5f;
+        const float sideInset = 1.5f;
+        const float barSpacing = 2.5f;
+        const float postSpacing = 12f;
+        const float railThickness = 0.42f;
+
+        float halfWidth = floorWidth * 0.5f;
+        float halfLength = floorLength * 0.5f;
+        float minZ = floorCenterZ - halfLength + sideInset;
+        float maxZ = floorCenterZ + halfLength - sideInset;
+        float minX = -halfWidth + sideInset;
+        float maxX = halfWidth - sideInset;
+        float sideLength = maxZ - minZ;
+        float endLength = maxX - minX;
+        float centerY = fenceHeight * 0.5f;
+
+        var vertices = new List<Vector3>();
+        var triangles = new List<int>();
+
+        // Side panels: three continuous rails, vertical bars and reinforced posts.
+        for (int side = -1; side <= 1; side += 2)
+        {
+            float x = side * (halfWidth - sideInset);
+            AddFenceBox(vertices, triangles, new Vector3(x, 0.35f, floorCenterZ),
+                new Vector3(0.7f, 0.7f, sideLength));
+            AddFenceBox(vertices, triangles, new Vector3(x, 2.65f, floorCenterZ),
+                new Vector3(railThickness, 0.38f, sideLength));
+            AddFenceBox(vertices, triangles, new Vector3(x, fenceHeight - 0.25f, floorCenterZ),
+                new Vector3(0.7f, 0.5f, sideLength));
+
+            int barCount = Mathf.CeilToInt(sideLength / barSpacing);
+            for (int i = 0; i <= barCount; i++)
+            {
+                float z = minZ + Mathf.Min(i * barSpacing, sideLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.24f, fenceHeight - 0.8f, 0.24f));
+            }
+
+            int postCount = Mathf.CeilToInt(sideLength / postSpacing);
+            for (int i = 0; i <= postCount; i++)
+            {
+                float z = minZ + Mathf.Min(i * postSpacing, sideLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.72f, fenceHeight, 0.72f));
+            }
+        }
+
+        // End panels close the playable perimeter.
+        foreach (float z in new[] { minZ, maxZ })
+        {
+            AddFenceBox(vertices, triangles, new Vector3(0f, 0.35f, z),
+                new Vector3(endLength, 0.7f, 0.7f));
+            AddFenceBox(vertices, triangles, new Vector3(0f, 2.65f, z),
+                new Vector3(endLength, 0.38f, railThickness));
+            AddFenceBox(vertices, triangles, new Vector3(0f, fenceHeight - 0.25f, z),
+                new Vector3(endLength, 0.5f, 0.7f));
+
+            int barCount = Mathf.CeilToInt(endLength / barSpacing);
+            for (int i = 0; i <= barCount; i++)
+            {
+                float x = minX + Mathf.Min(i * barSpacing, endLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.24f, fenceHeight - 0.8f, 0.24f));
+            }
+
+            int postCount = Mathf.CeilToInt(endLength / postSpacing);
+            for (int i = 0; i <= postCount; i++)
+            {
+                float x = minX + Mathf.Min(i * postSpacing, endLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.72f, fenceHeight, 0.72f));
+            }
+        }
+
+        var fenceMesh = new Mesh
+        {
+            name = "Industrial_Perimeter_Fence_Mesh",
+            indexFormat = UnityEngine.Rendering.IndexFormat.UInt32
+        };
+        fenceMesh.SetVertices(vertices);
+        fenceMesh.SetTriangles(triangles, 0);
+        fenceMesh.RecalculateNormals();
+        fenceMesh.RecalculateBounds();
+
+        var fenceObject = new GameObject("Playable_Perimeter_Fence");
+        fenceObject.transform.SetParent(parent, false);
+        int groundLayer = LayerMask.NameToLayer("Ground");
+        fenceObject.layer = groundLayer >= 0 ? groundLayer : 0;
+        fenceObject.AddComponent<MeshFilter>().sharedMesh = fenceMesh;
+        fenceObject.AddComponent<MeshRenderer>().sharedMaterial = material;
+        fenceObject.AddComponent<MeshCollider>().sharedMesh = fenceMesh;
+    }
+
+    private static void AddFenceBox(
+        List<Vector3> vertices, List<int> triangles, Vector3 center, Vector3 size)
+    {
+        Vector3 half = size * 0.5f;
+        int start = vertices.Count;
+
+        vertices.Add(center + new Vector3(-half.x, -half.y, -half.z));
+        vertices.Add(center + new Vector3( half.x, -half.y, -half.z));
+        vertices.Add(center + new Vector3( half.x,  half.y, -half.z));
+        vertices.Add(center + new Vector3(-half.x,  half.y, -half.z));
+        vertices.Add(center + new Vector3(-half.x, -half.y,  half.z));
+        vertices.Add(center + new Vector3( half.x, -half.y,  half.z));
+        vertices.Add(center + new Vector3( half.x,  half.y,  half.z));
+        vertices.Add(center + new Vector3(-half.x,  half.y,  half.z));
+
+        int[] boxTriangles =
+        {
+            0, 2, 1, 0, 3, 2,
+            4, 5, 6, 4, 6, 7,
+            0, 1, 5, 0, 5, 4,
+            3, 7, 6, 3, 6, 2,
+            0, 4, 7, 0, 7, 3,
+            1, 2, 6, 1, 6, 5
+        };
+
+        for (int i = 0; i < boxTriangles.Length; i++)
+            triangles.Add(start + boxTriangles[i]);
     }
 
     private static void DisableCollider(GameObject target)
