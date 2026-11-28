@@ -278,3 +278,19 @@ The command creates up to 12 structural junction Prefabs in the existing `Genera
 - expansion joint.
 
 Existing Prefabs with matching names are preserved. The generator requires the shared `MKG_Concrete`, `MKG_Steel`, and `MKG_DarkSteel` materials to exist. It adds typed structural connector markers to the generated nodes. This is a first catalogue pass; connector mating dimensions and geometry still require validation in Unity before treating every junction as production-ready.
+
+
+## 17. One-click full rebuild
+
+Unity menu: `Tools → METALGORE → Construction Kit → Rebuild Construction Kit`.
+
+This command rebuilds the standard generated catalogue in sequence:
+- v0.1: 24 base modules, five shared materials and `Arena_Greybox_Preview.prefab`;
+- v0.2: 45 expansion modules and `ConstructionKit_Expansion_Preview.prefab`;
+- v0.3: 12 structural junction modules.
+
+Before changing anything, the command copies all existing Prefabs and Materials found under `Generated/Prefabs`, `Generated/Materials` and `Generated/Assemblies` into a timestamped folder under `Generated/RebuildBackups`. It then regenerates the standard catalogue IDs, including Prefabs that the standalone v0.2 and v0.3 commands normally skip.
+
+Files with custom names are not deleted or overwritten. However, edits made directly to a standard generated Prefab or shared generated Material are replaced by the generator; use the timestamped backup to recover a previous version. The rebuild is not transactional: if a generator throws after earlier stages have completed, the backup remains available and some standard assets may already have been updated.
+
+The command source is `Assets/METALGORE/ConstructionKit/Editor/ConstructionKitRebuildCommand.cs`. Generated assets and backups are created by Unity Editor, not by the repository commit. After running the command, inspect both preview assemblies, review the Console, and validate geometry, colliders and connector mating in Unity.
