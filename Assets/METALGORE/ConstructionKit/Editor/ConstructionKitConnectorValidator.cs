@@ -22,7 +22,7 @@ public static class ConstructionKitConnectorValidator
         public Vector2 dimensions;
     }
 
-    [MenuItem("Tools/METALGORE/Construction Kit/Validate Connectors v0.4")]
+    [MenuItem("Tools/METALGORE/Construction Kit/Validate Connections")]
     private static void ValidateMenu()
     {
         Validate();
