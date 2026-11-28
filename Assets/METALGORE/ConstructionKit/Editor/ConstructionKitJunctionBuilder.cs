@@ -26,6 +26,8 @@ public static class ConstructionKitJunctionBuilder
     }
 
     [MenuItem("Tools/METALGORE/Construction Kit/Generate Junctions v0.3")]
+    private static void GenerateMenu() => Generate();
+
     internal static void RebuildGeneratedAssets() => Generate(true, false);
 
     private static void Generate(bool forceRebuild = false, bool showDialog = true)
@@ -75,7 +77,7 @@ public static class ConstructionKitJunctionBuilder
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("METALGORE Construction Kit v0.3: created " + created + " junctions; preserved " + preserved + " existing Prefabs.");
-        EditorUtility.DisplayDialog("METALGORE Construction Kit",
+        if (showDialog) EditorUtility.DisplayDialog("METALGORE Construction Kit",
             "v0.3 junction catalogue complete.\nCreated: " + created + "\nPreserved: " + preserved +
             "\n\n" + Prefabs, "OK");
     }
