@@ -68,7 +68,9 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
         new Module("LIGHT_02_WARNING","LIGHTING","Red warning light strip",new Vector3(4,.35f,.5f),Shape.Light,1)
     };
 
-    private static void Generate()
+    internal static void RebuildGeneratedAssets() => Generate(false);
+
+    private static void Generate(bool showDialog = true)
     {
         Folder("Assets","METALGORE"); Folder("Assets/METALGORE","ConstructionKit");
         Folder("Assets/METALGORE/ConstructionKit","Generated");
