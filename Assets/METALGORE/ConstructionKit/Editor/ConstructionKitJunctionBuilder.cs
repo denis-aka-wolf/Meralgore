@@ -25,7 +25,7 @@ public static class ConstructionKitJunctionBuilder
         }
     }
 
-    [MenuItem("Tools/METALGORE/Construction Kit/Generate Junctions v0.3")]
+    [MenuItem("Tools/METALGORE/Construction Kit/Generate Connection Nodes")]
     private static void GenerateMenu() => Generate();
 
     internal static void RebuildGeneratedAssets() => Generate(true, false);
