@@ -121,7 +121,7 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
         ConstructionKitModule data=root.AddComponent<ConstructionKitModule>();
         data.Configure(d.id,d.family,d.description,d.size,Connectors);
         Build(root.transform,d);
-        AddConnectors(root.transform,d.size);
+        AddConnectors(root.transform,d.size,d.family);
         PrefabUtility.SaveAsPrefabAsset(root,Prefabs+"/"+d.id+".prefab");
         DestroyImmediate(root);
     }
@@ -198,23 +198,38 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
         return go;
     }
 
-    private static void AddConnectors(Transform root,Vector3 size)
+    private static void AddConnectors(Transform root,Vector3 size,string family)
     {
         Vector3 h=size*.5f;
-        Connector(root,"NORTH",new Vector3(0,0,h.z),Vector3.forward);
-        Connector(root,"SOUTH",new Vector3(0,0,-h.z),Vector3.back);
-        Connector(root,"EAST",new Vector3(h.x,0,0),Vector3.right);
-        Connector(root,"WEST",new Vector3(-h.x,0,0),Vector3.left);
-        Connector(root,"UP",new Vector3(0,size.y,0),Vector3.up);
-        Connector(root,"DOWN",Vector3.zero,Vector3.down);
+        string type=ConnectorTypeFor(family);
+        Connector(root,"NORTH",new Vector3(0,0,h.z),Vector3.forward,type,new Vector2(size.x,size.y));
+        Connector(root,"SOUTH",new Vector3(0,0,-h.z),Vector3.back,type,new Vector2(size.x,size.y));
+        Connector(root,"EAST",new Vector3(h.x,0,0),Vector3.right,type,new Vector2(size.z,size.y));
+        Connector(root,"WEST",new Vector3(-h.x,0,0),Vector3.left,type,new Vector2(size.z,size.y));
+        Connector(root,"UP",new Vector3(0,size.y,0),Vector3.up,type,new Vector2(size.x,size.z));
+        Connector(root,"DOWN",Vector3.zero,Vector3.down,type,new Vector2(size.x,size.z));
     }
 
-    private static void Connector(Transform root,string id,Vector3 pos,Vector3 dir)
+    private static string ConnectorTypeFor(string family)
     {
-        var go=new GameObject("CONNECTOR_"+id);go.transform.SetParent(root,false);
+        switch(family)
+        {
+            case "FLOOR": case "BRIDGE": case "PLATFORM": case "RAMP":
+            case "STAIRS": case "CATWALK": return "WALKWAY";
+            case "PIPE": return "PIPE";
+            case "DUCT": return "DUCT";
+            case "SUPPORT": case "MONOLITH": case "WALL": case "FACADE": return "STRUCTURAL";
+            default: return "SERVICE";
+        }
+    }
+
+    private static void Connector(Transform root,string id,Vector3 pos,Vector3 dir,string type,Vector2 dimensions)
+    {
+        GameObject go=new GameObject("CONNECTOR_"+id);
+        go.transform.SetParent(root,false);
         go.transform.localPosition=pos;
-        Vector3 up=(dir==Vector3.up||dir==Vector3.down)?Vector3.forward:Vector3.up;
-        go.transform.localRotation=Quaternion.LookRotation(dir,up);
+        go.transform.localRotation=Quaternion.LookRotation(dir,(dir==Vector3.up||dir==Vector3.down)?Vector3.forward:Vector3.up);
+        go.AddComponent<ConstructionKitConnector>().Configure(id,type,"RECTANGULAR",dimensions);
     }
 
     private void MakePreview()
