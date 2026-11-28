@@ -65,10 +65,11 @@ public static class ConstructionKitJunctionBuilder
             }
 
             GameObject root = new GameObject(definition.id);
-            root.AddComponent<ConstructionKitModule>().Configure(
-                definition.id, "JUNCTION", "Structural connection node", definition.size, definition.ports);
             BuildGeometry(root.transform, definition, concrete, steel, dark);
-            AddPorts(root.transform, definition);
+            string[] connectorIds = ConstructionKitConnectorAuthoring.CreateFaceConnectors(
+                root.transform, "STRUCTURAL", "RECTANGULAR", definition.ports);
+            root.AddComponent<ConstructionKitModule>().Configure(
+                definition.id, "JUNCTION", "Structural connection node", definition.size, connectorIds);
             PrefabUtility.SaveAsPrefabAsset(root, path);
             UnityEngine.Object.DestroyImmediate(root);
             created++;
@@ -163,33 +164,6 @@ public static class ConstructionKitJunctionBuilder
                 Box(root, "Joint_B", new Vector3(0,0,s.z*.22f), new Vector3(s.x,s.y,s.z*.42f), steel);
                 Box(root, "Gap_Insert", Vector3.zero, new Vector3(s.x*.82f,s.y*.45f,.18f), dark);
                 break;
-        }
-    }
-
-    private static void AddPorts(Transform root, Definition d)
-    {
-        Vector3 s = d.size;
-        foreach (string port in d.ports)
-        {
-            Vector3 position;
-            Vector3 direction;
-            Vector2 dimensions;
-            switch (port)
-            {
-                case "NORTH": position = new Vector3(0,0,s.z*.5f); direction = Vector3.forward; dimensions = new Vector2(s.x,s.y); break;
-                case "SOUTH": position = new Vector3(0,0,-s.z*.5f); direction = Vector3.back; dimensions = new Vector2(s.x,s.y); break;
-                case "EAST": position = new Vector3(s.x*.5f,0,0); direction = Vector3.right; dimensions = new Vector2(s.z,s.y); break;
-                case "WEST": position = new Vector3(-s.x*.5f,0,0); direction = Vector3.left; dimensions = new Vector2(s.z,s.y); break;
-                case "UP": position = new Vector3(0,s.y*.5f,0); direction = Vector3.up; dimensions = new Vector2(s.x,s.z); break;
-                default: position = new Vector3(0,-s.y*.5f,0); direction = Vector3.down; dimensions = new Vector2(s.x,s.z); break;
-            }
-
-            GameObject marker = new GameObject("CONNECTOR_" + port);
-            marker.transform.SetParent(root, false);
-            marker.transform.localPosition = position;
-            marker.transform.localRotation = Quaternion.LookRotation(direction,
-                direction == Vector3.up || direction == Vector3.down ? Vector3.forward : Vector3.up);
-            marker.AddComponent<ConstructionKitConnector>().Configure(port, "STRUCTURAL", "RECTANGULAR", dimensions);
         }
     }
 
