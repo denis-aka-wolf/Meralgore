@@ -101,7 +101,7 @@ public sealed class ConstructionKitExpansionBuilder : EditorWindow
         AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
         DestroyImmediate(window);
         Debug.Log("METALGORE Construction Kit expansion: created "+created+", preserved "+skipped+" existing modules.");
-        EditorUtility.DisplayDialog("METALGORE Kit","Created "+created+" new modules. Preserved "+skipped+" existing Prefabs.\nPreview: ConstructionKit_Expansion_Preview","OK");
+        if(showDialog) EditorUtility.DisplayDialog("METALGORE Kit","Created "+created+" new modules. Preserved "+skipped+" existing Prefabs.\nPreview: ConstructionKit_Expansion_Preview","OK");
     }
 
     private static void EnsureFolders()
