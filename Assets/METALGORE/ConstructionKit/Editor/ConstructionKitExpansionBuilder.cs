@@ -130,7 +130,7 @@ public sealed class ConstructionKitExpansionBuilder : EditorWindow
         var metadata=root.AddComponent<ConstructionKitModule>();
         metadata.Configure(p.id,p.family,p.description,p.size,new[]{"NORTH","SOUTH","EAST","WEST","UP","DOWN"});
         Build(root.transform,p);
-        AddConnectors(root.transform,p.size);
+        AddConnectors(root.transform,p.size,p.family);
         PrefabUtility.SaveAsPrefabAsset(root,path);
         DestroyImmediate(root);
     }
