@@ -248,3 +248,19 @@ It writes new Prefabs into the existing `Generated/Prefabs` folder and creates a
 The new modules reuse the five existing MKG materials and the existing `ConstructionKitModule` metadata component. Physical geometry receives primitive colliders; decorative trim and light surfaces omit colliders. The preview is a separate assembly and leaves `Arena_Greybox_Preview.prefab` untouched.
 
 This remains a greybox expansion: it adds more architectural vocabulary and assembly detail, not final production meshes. Inspect connector alignment, stairs and ladder traversal, door clearances, pipe intersections, and collider fit in Unity before treating the modules as production-ready.
+
+
+## 16. Typed connector contract v0.3
+
+The v0.3 connector foundation adds `ConstructionKitConnector` to connector marker GameObjects. A connector now stores:
+- a stable connector ID;
+- a connector type (for example `WALKWAY`, `STRUCTURAL`, `PIPE`, `DUCT`, or `SERVICE`);
+- a geometric profile (currently `RECTANGULAR`);
+- a two-dimensional mating size;
+- its transform position and forward direction.
+
+`IsCompatibleWith` checks connector type, profile, and dimensions with a small tolerance. `TryGetSnapPose` calculates the module root pose required to align two compatible connectors with opposing forward directions. Both v0.1 and v0.2 generator sources now author this metadata for newly generated Prefabs.
+
+The connector contract is a foundation for the upcoming junction-node catalogue and editor assembly workflow. It does not yet provide an interactive scene placement tool or automatically retrofit already-generated Prefab assets. Existing generated assets are not modified by these source changes. The v0.1 generator replaces matching generated Prefabs when run, so do not rerun it on a customized catalogue without backing up those assets. A dedicated non-destructive migration step is required before relying on typed connector checks across previously generated assets.
+
+Connector dimensions are currently derived from nominal module dimensions and are a first-pass mating rule. Before production use, connector placement and mating dimensions must be validated against actual mesh geometry, especially for modules with different pivot conventions or non-rectangular ports.
