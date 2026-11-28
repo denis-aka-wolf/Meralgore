@@ -196,3 +196,24 @@ METALGORE Construction Kit — внутренняя модульная сист�
 - Гарантия готовой производительности без профилирования в Unity.
 
 Сначала создаётся небольшой проверяемый набор и эталонная арена. Инструментарий и процедурная сборка развиваются на основании реальных результатов.
+
+## 14. Greybox Builder implementation
+
+The first editor-side generator is provided in:
+- `Assets/METALGORE/ConstructionKit/Runtime/ConstructionKitModule.cs` — prefab metadata component with module ID, family, nominal dimensions and connector identifiers.
+- `Assets/METALGORE/ConstructionKit/Editor/ConstructionKitGreyboxBuilder.cs` — Unity EditorWindow and generation commands.
+
+After Unity imports the scripts, run:
+- `Tools → METALGORE → Construction Kit → Greybox Builder` to open the tool window; or
+- `Tools → METALGORE → Construction Kit → Generate v0.1 Prefabs` to generate immediately.
+
+Generated assets are written to:
+- `Assets/METALGORE/ConstructionKit/Generated/Materials/`
+- `Assets/METALGORE/ConstructionKit/Generated/Prefabs/`
+- `Assets/METALGORE/ConstructionKit/Generated/Assemblies/Arena_Greybox_Preview.prefab`
+
+The builder creates 24 reusable Prefabs, shared industrial materials, basic BoxCollider geometry on physical parts, connector marker transforms and one nested-Prefab arena preview assembly. Decorative light strips and visual trim omit colliders. Existing generated assets with matching names are replaced when the generator is run again.
+
+**Important:** the generator source is committed, but generated Prefab and Material assets are created by Unity Editor when the menu command is executed. The repository change alone does not mean Unity has imported or generated those assets. After generation, inspect the preview Prefab, check Console for import/compile errors, and validate collision and scale in a test scene before using the modules in production levels.
+
+The first greybox is a proportion and assembly test, not final art. In particular, ramp inclination, bridge clearances, connector placement and visual composition must be reviewed from the player camera and adjusted before the kit is considered validated.
