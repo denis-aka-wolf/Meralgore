@@ -113,6 +113,24 @@ public sealed class ConstructionKitAssemblyEditor : EditorWindow
                 : "Asset reference";
             EditorGUILayout.LabelField("Target", assemblyRoot.name + "  /  " + status);
         }
+
+        GameObject selectedModule = GetSelectedSceneModuleRoot();
+        using (new EditorGUI.DisabledScope(selectedModule == null))
+        {
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Duplicate Selected"))
+                DuplicateSelectedModule();
+            if (GUILayout.Button("Delete Selected"))
+                DeleteSelectedModule();
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Rotate Selected -90°"))
+                RotateSelectedModule(-90f);
+            if (GUILayout.Button("Rotate Selected +90°"))
+                RotateSelectedModule(90f);
+            EditorGUILayout.EndHorizontal();
+        }
     }
 
     private void DrawCatalogue()
@@ -348,6 +366,71 @@ public sealed class ConstructionKitAssemblyEditor : EditorWindow
         AssetDatabase.SaveAssets();
         Debug.Log("METALGORE Assembly Editor: saved assembly Prefab to " + path);
         EditorGUIUtility.PingObject(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+    }
+
+    private GameObject GetSelectedSceneModuleRoot()
+    {
+        GameObject selected = Selection.activeGameObject;
+        if (selected == null)
+            return null;
+
+        ConstructionKitModule module = selected.GetComponentInParent<ConstructionKitModule>();
+        if (module == null || !module.gameObject.scene.IsValid())
+            return null;
+
+        if (assemblyRoot != null
+            && module.transform != assemblyRoot.transform
+            && !module.transform.IsChildOf(assemblyRoot.transform))
+            return null;
+
+        return module.gameObject;
+    }
+
+    private void DuplicateSelectedModule()
+    {
+        GameObject source = GetSelectedSceneModuleRoot();
+        if (source == null)
+            return;
+
+        GameObject sourcePrefab = PrefabUtility.GetCorrespondingObjectFromSource(source) as GameObject;
+        GameObject duplicate = sourcePrefab != null
+            ? PrefabUtility.InstantiatePrefab(sourcePrefab, source.transform.parent) as GameObject
+            : Instantiate(source, source.transform.parent);
+
+        if (duplicate == null)
+            return;
+
+        Undo.RegisterCreatedObjectUndo(duplicate, "Duplicate Construction Kit Module");
+        duplicate.transform.SetPositionAndRotation(
+            source.transform.position + source.transform.right * 3f,
+            source.transform.rotation);
+        Selection.activeGameObject = duplicate;
+        EditorSceneManagerMarkDirty(duplicate);
+    }
+
+    private void DeleteSelectedModule()
+    {
+        GameObject selected = GetSelectedSceneModuleRoot();
+        if (selected == null)
+            return;
+
+        Undo.DestroyObjectImmediate(selected);
+        Selection.activeGameObject = assemblyRoot;
+        if (assemblyRoot != null)
+            EditorSceneManagerMarkDirty(assemblyRoot);
+    }
+
+    private void RotateSelectedModule(float degrees)
+    {
+        GameObject selected = GetSelectedSceneModuleRoot();
+        if (selected == null)
+            return;
+
+        Undo.RecordObject(selected.transform, "Rotate Construction Kit Module");
+        selected.transform.rotation =
+            Quaternion.AngleAxis(degrees, Vector3.up) * selected.transform.rotation;
+        EditorSceneManagerMarkDirty(selected);
+        SceneView.RepaintAll();
     }
 
     private void OnSceneGUI(SceneView sceneView)
