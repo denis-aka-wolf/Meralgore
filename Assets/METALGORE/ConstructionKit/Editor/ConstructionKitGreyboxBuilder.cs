@@ -68,7 +68,9 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
         new Module("LIGHT_02_WARNING","LIGHTING","Red warning light strip",new Vector3(4,.35f,.5f),Shape.Light,1)
     };
 
-    private static void Generate()
+    internal static void RebuildGeneratedAssets() => Generate(false);
+
+    private static void Generate(bool showDialog = true)
     {
         Folder("Assets","METALGORE"); Folder("Assets/METALGORE","ConstructionKit");
         Folder("Assets/METALGORE/ConstructionKit","Generated");
@@ -81,7 +83,7 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
         AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
         DestroyImmediate(builder);
         Debug.Log($"METALGORE Construction Kit: generated {modules.Count} module Prefabs and Arena_Greybox_Preview.");
-        EditorUtility.DisplayDialog("METALGORE Kit",$"Generated {modules.Count} modules and Arena_Greybox_Preview.\n\n{Root}","OK");
+        if(showDialog) EditorUtility.DisplayDialog("METALGORE Kit",$"Generated {modules.Count} modules and Arena_Greybox_Preview.\n\n{Root}","OK");
     }
 
     private static void Folder(string parent,string child)
