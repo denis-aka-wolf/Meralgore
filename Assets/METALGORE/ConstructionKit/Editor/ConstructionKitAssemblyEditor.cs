@@ -395,8 +395,6 @@ public sealed class ConstructionKitAssemblyEditor : EditorWindow
 
         if (canPlace)
             DrawPlacementPreview(selected, position, rotation);
-        else if (!string.IsNullOrEmpty(placementIssue))
-            Handles.BeginGUI();
 
         if (!canPlace && !string.IsNullOrEmpty(placementIssue))
         {
