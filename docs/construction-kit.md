@@ -217,3 +217,34 @@ The builder creates 24 reusable Prefabs, shared industrial materials, basic BoxC
 **Important:** the generator source is committed, but generated Prefab and Material assets are created by Unity Editor when the menu command is executed. The repository change alone does not mean Unity has imported or generated those assets. After generation, inspect the preview Prefab, check Console for import/compile errors, and validate collision and scale in a test scene before using the modules in production levels.
 
 The first greybox is a proportion and assembly test, not final art. In particular, ramp inclination, bridge clearances, connector placement and visual composition must be reviewed from the player camera and adjusted before the kit is considered validated.
+
+## 15. Detailed module expansion v0.2
+
+The first generated catalogue contains 24 Prefabs. The expansion adds 45 more modules without replacing or modifying the existing v0.1 Prefab files.
+
+New families:
+- **WALL (6):** solid and reinforced panels, recessed bay, observation window, corner, buttress.
+- **DOOR (3):** industrial frame, armoured blast door, segmented shutter.
+- **CEILING (3):** structural slab, suspended overhead frame, service hatch.
+- **STAIRS (3):** broad flight, landing, split flight.
+- **CATWALK (3):** straight walkway, corner junction, wide supported deck.
+- **PIPE (4):** main run, elbow, vertical riser, manifold.
+- **DUCT (3):** ventilation run, elbow, exhaust grille.
+- **CABLE (3):** cable tray, junction, vertical drop.
+- **FACADE (4):** vertical rib, horizontal band, inset panel, corner cladding.
+- **MACHINE (4):** generator, turbine, cooling stack, control cabinet bank.
+- **COVER (3):** barricade, cover block, armoured cover.
+- **ACCESS (2):** fixed ladder and caged ladder.
+- **LIGHTING (2):** warning beacon and floodlight.
+- **SIGNAGE (2):** sector panel and directional sign.
+
+The expansion generator is located at `Assets/METALGORE/ConstructionKit/Editor/ConstructionKitExpansionBuilder.cs`.
+
+After Unity imports the new editor script, run:
+`Tools → METALGORE → Construction Kit → Generate Expansion v0.2`.
+
+It writes new Prefabs into the existing `Generated/Prefabs` folder and creates a separate `Generated/Assemblies/ConstructionKit_Expansion_Preview.prefab`. The generator explicitly skips any Prefab whose path already exists, so it does not overwrite the original 24 modules or user-adjusted Prefabs.
+
+The new modules reuse the five existing MKG materials and the existing `ConstructionKitModule` metadata component. Physical geometry receives primitive colliders; decorative trim and light surfaces omit colliders. The preview is a separate assembly and leaves `Arena_Greybox_Preview.prefab` untouched.
+
+This remains a greybox expansion: it adds more architectural vocabulary and assembly detail, not final production meshes. Inspect connector alignment, stairs and ladder traversal, door clearances, pipe intersections, and collider fit in Unity before treating the modules as production-ready.
