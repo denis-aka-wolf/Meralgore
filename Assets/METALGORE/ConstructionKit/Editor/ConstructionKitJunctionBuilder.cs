@@ -26,7 +26,9 @@ public static class ConstructionKitJunctionBuilder
     }
 
     [MenuItem("Tools/METALGORE/Construction Kit/Generate Junctions v0.3")]
-    private static void Generate()
+    internal static void RebuildGeneratedAssets() => Generate(true, false);
+
+    private static void Generate(bool forceRebuild = false, bool showDialog = true)
     {
         EnsureFolders();
         Material concrete = LoadMaterial("MKG_Concrete");
@@ -54,7 +56,7 @@ public static class ConstructionKitJunctionBuilder
         foreach (Definition definition in definitions)
         {
             string path = Prefabs + "/" + definition.id + ".prefab";
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(path) != null)
+            if (!forceRebuild && AssetDatabase.LoadAssetAtPath<GameObject>(path) != null)
             {
                 preserved++;
                 continue;
