@@ -1,0 +1,243 @@
+METALGORE Construction Kit v0.4 Connector Validation
+Generated: 2026-11-28 20:32:10
+Prefabs checked: 81
+Connectors checked: 454
+Compatible cross-module pairs: 1088 / 101739
+Errors: 192
+Warnings: 0
+
+ERRORS
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BEACON_01_WARNING.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BEACON_02_FLOODLIGHT.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BEACON_02_FLOODLIGHT.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BEACON_02_FLOODLIGHT.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BRIDGE_01_SPAN.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BRIDGE_01_SPAN.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BRIDGE_02_GANTRY.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BRIDGE_02_GANTRY.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BRIDGE_03_CROSSING.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/BRIDGE_03_CROSSING.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CABLE_01_TRAY.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CABLE_01_TRAY.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CABLE_02_JUNCTION.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CABLE_02_JUNCTION.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CABLE_03_DROP.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CABLE_03_DROP.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CATWALK_01_STRAIGHT.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CATWALK_01_STRAIGHT.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CATWALK_02_CORNER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CATWALK_02_CORNER.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CATWALK_03_WIDE.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CATWALK_03_WIDE.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CEILING_01_SLAB.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CEILING_01_SLAB.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CEILING_02_HANGING.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CEILING_02_HANGING.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CEILING_03_HATCH.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/CEILING_03_HATCH.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/COVER_01_BARRICADE.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/COVER_02_BLOCK.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/COVER_03_ARMOURED.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/DUCT_01_MAIN.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/DUCT_01_MAIN.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/DUCT_02_ELBOW.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/DUCT_03_EXHAUST.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/DUCT_03_EXHAUST.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/DUCT_03_EXHAUST.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_01_VERTICAL_RIB.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_01_VERTICAL_RIB.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_02_HORIZONTAL_BAND.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_02_HORIZONTAL_BAND.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_03_PANEL.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_03_PANEL.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_03_PANEL.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_04_CORNER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FACADE_04_CORNER.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_01_SOLID.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_01_SOLID.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_02_SEAMED.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_02_SEAMED.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_03_HATCH.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_03_HATCH.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_04_GRATE.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/FLOOR_04_GRATE.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_01_SERVICE.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_01_SERVICE.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_02_MACHINE.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_02_MACHINE.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_02_MACHINE.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_03_CONTAINER.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/INDUSTRIAL_03_CONTAINER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_01_FIXED.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_01_FIXED.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_01_FIXED.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_01_FIXED.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_02_CAGED.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_02_CAGED.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_02_CAGED.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LADDER_02_CAGED.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LIGHT_01_LINEAR.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LIGHT_01_LINEAR.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LIGHT_02_WARNING.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/LIGHT_02_WARNING.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_01_GENERATOR.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_01_GENERATOR.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_01_GENERATOR.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_01_GENERATOR.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_02_TURBINE.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_02_TURBINE.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_02_TURBINE.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_02_TURBINE.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_03_COOLING_STACK.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_03_COOLING_STACK.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_03_COOLING_STACK.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_03_COOLING_STACK.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_03_COOLING_STACK.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_04_CONTROL_BANK.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_04_CONTROL_BANK.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_04_CONTROL_BANK.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MACHINE_04_CONTROL_BANK.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_01_WIDE.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_01_WIDE.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_01_WIDE.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_01_WIDE.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_02_SLENDER.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_02_SLENDER.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_02_SLENDER.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_02_SLENDER.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_03_SHAFT.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_03_SHAFT.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_03_SHAFT.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_03_SHAFT.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_04_COMPOSITE.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_04_COMPOSITE.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_04_COMPOSITE.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/MONOLITH_04_COMPOSITE.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_04_PILLAR_BEAM.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_07_BRIDGE_TRANSITION.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_07_BRIDGE_TRANSITION.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_08_PLATFORM_CANTILEVER.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_08_PLATFORM_CANTILEVER.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_08_PLATFORM_CANTILEVER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_08_PLATFORM_CANTILEVER.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_10_SHAFT_COLLAR.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_10_SHAFT_COLLAR.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_11_SUPPORT_TRANSFER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_12_EXPANSION_JOINT.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/NODE_12_EXPANSION_JOINT.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_01_MAIN_RUN.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_01_MAIN_RUN.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_01_MAIN_RUN.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_01_MAIN_RUN.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_02_ELBOW.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_02_ELBOW.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_02_ELBOW.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_02_ELBOW.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_02_ELBOW.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_02_ELBOW.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_03_VERTICAL_RISER.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_03_VERTICAL_RISER.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_03_VERTICAL_RISER.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_03_VERTICAL_RISER.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_03_VERTICAL_RISER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_03_VERTICAL_RISER.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_04_MANIFOLD.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_04_MANIFOLD.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_04_MANIFOLD.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_04_MANIFOLD.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_04_MANIFOLD.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PIPE_04_MANIFOLD.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PLATFORM_01_DECK.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PLATFORM_01_DECK.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PLATFORM_02_CANTILEVER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/PLATFORM_02_CANTILEVER.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_01_STRAIGHT.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_01_STRAIGHT.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_01_STRAIGHT.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_01_STRAIGHT.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_01_STRAIGHT.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_02_CORNER.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_02_CORNER.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_02_CORNER.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_02_CORNER.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAILING_02_CORNER.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAMP_01_WIDE.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/RAMP_01_WIDE.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SIGN_01_SECTOR.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SIGN_01_SECTOR.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SIGN_02_DIRECTION.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SIGN_02_DIRECTION.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_01_BROAD.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_01_BROAD.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_01_BROAD.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_01_BROAD.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_01_BROAD.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_02_LANDING.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_02_LANDING.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_03_DOUBLE.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_03_DOUBLE.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_03_DOUBLE.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_03_DOUBLE.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/STAIRS_03_DOUBLE.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_01_PILLAR.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_01_PILLAR.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_01_PILLAR.prefab / CONNECTOR_EAST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_01_PILLAR.prefab / CONNECTOR_WEST: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_02_BEAM.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_02_BEAM.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_02_BEAM.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_02_BEAM.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_03_TRUSS.prefab / CONNECTOR_NORTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_03_TRUSS.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_03_TRUSS.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/SUPPORT_03_TRUSS.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_02_REINFORCED.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_02_REINFORCED.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_02_REINFORCED.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_03_RECESSED_BAY.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_04_WINDOW.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_06_BUTTRESS.prefab / CONNECTOR_SOUTH: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_06_BUTTRESS.prefab / CONNECTOR_UP: marker is not positioned on its corresponding generated mesh boundary.
+- Assets/METALGORE/ConstructionKit/Generated/Prefabs/WALL_06_BUTTRESS.prefab / CONNECTOR_DOWN: marker is not positioned on its corresponding generated mesh boundary.
+
+COMPATIBLE PAIR EXAMPLES (up to 40)
+- BEACON_02_FLOODLIGHT [NORTH] <-> LADDER_02_CAGED [UP] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [NORTH] <-> LADDER_02_CAGED [DOWN] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [SOUTH] <-> LADDER_02_CAGED [UP] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [SOUTH] <-> LADDER_02_CAGED [DOWN] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> CABLE_03_DROP [UP] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> CABLE_03_DROP [DOWN] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> COVER_01_BARRICADE [EAST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> COVER_01_BARRICADE [WEST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> FACADE_01_VERTICAL_RIB [UP] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> FACADE_01_VERTICAL_RIB [DOWN] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> FACADE_02_HORIZONTAL_BAND [EAST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [EAST] <-> FACADE_02_HORIZONTAL_BAND [WEST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> CABLE_03_DROP [UP] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> CABLE_03_DROP [DOWN] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> COVER_01_BARRICADE [EAST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> COVER_01_BARRICADE [WEST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> FACADE_01_VERTICAL_RIB [UP] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> FACADE_01_VERTICAL_RIB [DOWN] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> FACADE_02_HORIZONTAL_BAND [EAST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [WEST] <-> FACADE_02_HORIZONTAL_BAND [WEST] (SERVICE, 2 x 2 m)
+- BEACON_02_FLOODLIGHT [UP] <-> LADDER_02_CAGED [UP] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [UP] <-> LADDER_02_CAGED [DOWN] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [DOWN] <-> LADDER_02_CAGED [UP] (SERVICE, 3 x 2 m)
+- BEACON_02_FLOODLIGHT [DOWN] <-> LADDER_02_CAGED [DOWN] (SERVICE, 3 x 2 m)
+- BRIDGE_03_CROSSING [NORTH] <-> PLATFORM_01_DECK [NORTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [NORTH] <-> PLATFORM_01_DECK [SOUTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [SOUTH] <-> PLATFORM_01_DECK [NORTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [SOUTH] <-> PLATFORM_01_DECK [SOUTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [EAST] <-> PLATFORM_01_DECK [NORTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [EAST] <-> PLATFORM_01_DECK [SOUTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [WEST] <-> PLATFORM_01_DECK [NORTH] (WALKWAY, 32 x 3 m)
+- BRIDGE_03_CROSSING [WEST] <-> PLATFORM_01_DECK [SOUTH] (WALKWAY, 32 x 3 m)
+- CABLE_01_TRAY [EAST] <-> LADDER_01_FIXED [UP] (SERVICE, 2 x 1 m)
+- CABLE_01_TRAY [EAST] <-> LADDER_01_FIXED [DOWN] (SERVICE, 2 x 1 m)
+- CABLE_01_TRAY [WEST] <-> LADDER_01_FIXED [UP] (SERVICE, 2 x 1 m)
+- CABLE_01_TRAY [WEST] <-> LADDER_01_FIXED [DOWN] (SERVICE, 2 x 1 m)
+- CABLE_01_TRAY [UP] <-> FACADE_02_HORIZONTAL_BAND [NORTH] (SERVICE, 16 x 2 m)
+- CABLE_01_TRAY [UP] <-> FACADE_02_HORIZONTAL_BAND [SOUTH] (SERVICE, 16 x 2 m)
+- CABLE_01_TRAY [UP] <-> FACADE_02_HORIZONTAL_BAND [UP] (SERVICE, 16 x 2 m)
+- CABLE_01_TRAY [UP] <-> FACADE_02_HORIZONTAL_BAND [DOWN] (SERVICE, 16 x 2 m)

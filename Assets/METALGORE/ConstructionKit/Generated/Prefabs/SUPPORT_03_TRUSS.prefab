@@ -116,7 +116,7 @@ Transform:
   m_GameObject: {fileID: 1910845229561885822}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 16, y: 0, z: 0}
+  m_LocalPosition: {x: 16, y: -0.9200001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -137,7 +137,7 @@ MonoBehaviour:
   connectorId: EAST
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 8, y: 8}
+  dimensions: {x: 9.44, y: 9.84}
 --- !u!1 &2613965949586722645
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,7 +164,7 @@ Transform:
   m_GameObject: {fileID: 2613965949586722645}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -4}
+  m_LocalPosition: {x: 0, y: -0.9200001, z: -4.72}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -185,7 +185,7 @@ MonoBehaviour:
   connectorId: SOUTH
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 32, y: 8}
+  dimensions: {x: 32, y: 9.84}
 --- !u!1 &2706392180412863663
 GameObject:
   m_ObjectHideFlags: 0
@@ -504,7 +504,7 @@ Transform:
   m_GameObject: {fileID: 3058530174094708914}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 0, y: 8, z: 0}
+  m_LocalPosition: {x: 0, y: 4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -525,7 +525,7 @@ MonoBehaviour:
   connectorId: UP
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 32, y: 8}
+  dimensions: {x: 32, y: 9.44}
 --- !u!1 &3293481363944385485
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,7 +914,7 @@ Transform:
   m_GameObject: {fileID: 5565144492591344243}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -16, y: 0, z: 0}
+  m_LocalPosition: {x: -16, y: -0.9200001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -935,7 +935,7 @@ MonoBehaviour:
   connectorId: WEST
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 8, y: 8}
+  dimensions: {x: 9.44, y: 9.84}
 --- !u!1 &5704865788701308770
 GameObject:
   m_ObjectHideFlags: 0
@@ -962,7 +962,7 @@ Transform:
   m_GameObject: {fileID: 5704865788701308770}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -5.84, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -983,7 +983,7 @@ MonoBehaviour:
   connectorId: DOWN
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 32, y: 8}
+  dimensions: {x: 32, y: 9.44}
 --- !u!1 &7591078471015088363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1010,7 +1010,7 @@ Transform:
   m_GameObject: {fileID: 7591078471015088363}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 4}
+  m_LocalPosition: {x: 0, y: -0.9200001, z: 4.72}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1031,7 +1031,7 @@ MonoBehaviour:
   connectorId: NORTH
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 32, y: 8}
+  dimensions: {x: 32, y: 9.84}
 --- !u!1 &8215052840407626764
 GameObject:
   m_ObjectHideFlags: 0

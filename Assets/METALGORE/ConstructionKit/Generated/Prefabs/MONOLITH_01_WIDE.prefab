@@ -340,7 +340,7 @@ Transform:
   m_GameObject: {fileID: 2141918518487821632}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -9, y: 0, z: 0}
+  m_LocalPosition: {x: -12.150001, y: 36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -361,7 +361,7 @@ MonoBehaviour:
   connectorId: WEST
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 18, y: 72}
+  dimensions: {x: 24.300001, y: 72}
 --- !u!1 &3043569936583963924
 GameObject:
   m_ObjectHideFlags: 0
@@ -500,7 +500,7 @@ Transform:
   m_GameObject: {fileID: 3811143476208278713}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -9}
+  m_LocalPosition: {x: 0, y: 36, z: -12.150001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -521,7 +521,7 @@ MonoBehaviour:
   connectorId: SOUTH
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 18, y: 72}
+  dimensions: {x: 24.300001, y: 72}
 --- !u!1 &5129874848393437557
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,7 +548,7 @@ Transform:
   m_GameObject: {fileID: 5129874848393437557}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 9, y: 0, z: 0}
+  m_LocalPosition: {x: 12.150001, y: 36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -569,7 +569,7 @@ MonoBehaviour:
   connectorId: EAST
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 18, y: 72}
+  dimensions: {x: 24.300001, y: 72}
 --- !u!1 &6285027089516905913
 GameObject:
   m_ObjectHideFlags: 0
@@ -752,7 +752,7 @@ Transform:
   m_GameObject: {fileID: 6951463659508901164}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 9}
+  m_LocalPosition: {x: 0, y: 36, z: 12.150001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -773,7 +773,7 @@ MonoBehaviour:
   connectorId: NORTH
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 18, y: 72}
+  dimensions: {x: 24.300001, y: 72}
 --- !u!1 &7169092826934998886
 GameObject:
   m_ObjectHideFlags: 0
@@ -821,7 +821,7 @@ MonoBehaviour:
   connectorId: DOWN
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 18, y: 18}
+  dimensions: {x: 24.300001, y: 24.300001}
 --- !u!1 &7879343786412608427
 GameObject:
   m_ObjectHideFlags: 0
@@ -869,4 +869,4 @@ MonoBehaviour:
   connectorId: UP
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 18, y: 18}
+  dimensions: {x: 24.300001, y: 24.300001}

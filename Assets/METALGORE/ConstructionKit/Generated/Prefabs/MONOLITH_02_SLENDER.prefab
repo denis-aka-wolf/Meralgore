@@ -47,7 +47,7 @@ MonoBehaviour:
   connectorId: DOWN
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 12, y: 12}
+  dimensions: {x: 16.2, y: 16.2}
 --- !u!1 &3102482750444561791
 GameObject:
   m_ObjectHideFlags: 0
@@ -74,7 +74,7 @@ Transform:
   m_GameObject: {fileID: 3102482750444561791}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 6}
+  m_LocalPosition: {x: 0, y: 48, z: 8.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -95,7 +95,7 @@ MonoBehaviour:
   connectorId: NORTH
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 12, y: 96}
+  dimensions: {x: 16.2, y: 96}
 --- !u!1 &3448951347649867968
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,7 +346,7 @@ Transform:
   m_GameObject: {fileID: 3735242852359062289}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 6, y: 0, z: 0}
+  m_LocalPosition: {x: 8.1, y: 48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -367,7 +367,7 @@ MonoBehaviour:
   connectorId: EAST
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 12, y: 96}
+  dimensions: {x: 16.2, y: 96}
 --- !u!1 &4735837332231539076
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,7 +506,7 @@ Transform:
   m_GameObject: {fileID: 4744223902115194456}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -6}
+  m_LocalPosition: {x: 0, y: 48, z: -8.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -527,7 +527,7 @@ MonoBehaviour:
   connectorId: SOUTH
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 12, y: 96}
+  dimensions: {x: 16.2, y: 96}
 --- !u!1 &5995793258298766068
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,7 +618,7 @@ Transform:
   m_GameObject: {fileID: 6763124874824419292}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -6, y: 0, z: 0}
+  m_LocalPosition: {x: -8.1, y: 48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -639,7 +639,7 @@ MonoBehaviour:
   connectorId: WEST
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 12, y: 96}
+  dimensions: {x: 16.2, y: 96}
 --- !u!1 &8456901613120200741
 GameObject:
   m_ObjectHideFlags: 0
@@ -687,4 +687,4 @@ MonoBehaviour:
   connectorId: UP
   connectorType: STRUCTURAL
   profile: RECTANGULAR
-  dimensions: {x: 12, y: 12}
+  dimensions: {x: 16.2, y: 16.2}
