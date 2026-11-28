@@ -98,7 +98,8 @@ public class Chapter1Floor1Generator : MonoBehaviour
 
         GameObject spawn = new GameObject("PlayerSpawn");
         spawn.transform.SetParent(roomObjects[0], false);
-        spawn.transform.localPosition = new Vector3(0f, 0f, -48f);
+        // Keep the start point on the continuous floor, whose negative-Z edge is only -15.
+        spawn.transform.localPosition = new Vector3(0f, 0f, 48f);
         PlayerSpawn = spawn.transform;
 
         FloorRunController runController = GetComponent<FloorRunController>();
