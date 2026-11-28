@@ -8,11 +8,10 @@ public class Chapter1Floor1Generator : MonoBehaviour
     [SerializeField] private bool randomizeSeedEachRun = true;
     [SerializeField] private bool generateOnAwake = true;
 
-    private const float LocationWidth = 70f;
-    private const float LocationDepth = 52f;
-    private const float LaneSpacing = 84f;
-    private const float RowSpacing = 72f;
-    private const float DoorWidth = 14f;
+    private const float LocationWidth = 190f;
+    private const float LocationDepth = 180f;
+    private const float LaneSpacing = 190f;
+    private const float RowSpacing = 180f;
 
     private readonly List<Material> _materials = new List<Material>();
     private readonly List<FloorMapRoom> _rooms = new List<FloorMapRoom>();
@@ -48,6 +47,22 @@ public class Chapter1Floor1Generator : MonoBehaviour
         Material props = CreateMaterial("Megastructure_Props", MeralgorePalette.Props);
         Material signal = CreateMaterial("Megastructure_Signal", MeralgorePalette.Signal);
         Material boss = CreateMaterial("Megastructure_Boss", MeralgorePalette.Boss);
+        Material glow = CreateEmissiveMaterial("Megastructure_Cold_Glow", MeralgorePalette.MainRoute, 1.35f);
+
+        int maxRow = 0;
+        foreach (FloorMapNode node in nodes)
+            maxRow = Mathf.Max(maxRow, node.Row);
+
+        float floorWidth = LaneSpacing * 2f + LocationWidth + 30f;
+        float floorLength = maxRow * RowSpacing + LocationDepth + 30f;
+        float floorCenterZ = maxRow * RowSpacing * 0.5f;
+        CreateCube(transform, "Continuous_Combat_Floor",
+            new Vector3(0f, -0.5f, floorCenterZ),
+            new Vector3(floorWidth, 1f, floorLength), floor);
+        CreatePlayablePerimeterFence(transform, floorWidth, floorLength, floorCenterZ, structure);
+
+        CreateMegastructureBackdrop(transform, maxRow, walls, structure, glow, random);
+        CreateAtmosphere(maxRow);
 
         var roomObjects = new Transform[nodes.Count];
         var roomComponents = new FloorMapRoom[nodes.Count];
@@ -66,7 +81,7 @@ public class Chapter1Floor1Generator : MonoBehaviour
             _rooms.Add(room);
 
             Material routeMaterial = GetRoomMaterial(node.Type, route, signal, boss);
-            CreateRoomGeometry(roomObject.transform, node, nodes, floor, walls, structure, routeMaterial, props, random);
+            CreateRoomGeometry(roomObject.transform, node, structure, routeMaterial, props, glow, random);
         }
 
         for (int i = 0; i < nodes.Count; i++)
@@ -80,13 +95,14 @@ public class Chapter1Floor1Generator : MonoBehaviour
                 FloorMapNode connectedNode = nodes[connectedId];
                 Vector3 from = GetPosition(node);
                 Vector3 to = GetPosition(connectedNode);
-                CreateLink(from, to, node, connectedNode, roomComponents, route, signal);
+                CreateLink(from, to, node, connectedNode, roomComponents, signal);
             }
         }
 
         GameObject spawn = new GameObject("PlayerSpawn");
         spawn.transform.SetParent(roomObjects[0], false);
-        spawn.transform.localPosition = new Vector3(0f, 0f, -14f);
+        // Keep the start point on the continuous floor, whose negative-Z edge is only -15.
+        spawn.transform.localPosition = new Vector3(0f, 0f, 48f);
         PlayerSpawn = spawn.transform;
 
         FloorRunController runController = GetComponent<FloorRunController>();
@@ -127,171 +143,339 @@ public class Chapter1Floor1Generator : MonoBehaviour
     private void CreateRoomGeometry(
         Transform room,
         FloorMapNode node,
-        List<FloorMapNode> nodes,
-        Material floor,
-        Material walls,
         Material structure,
         Material route,
         Material props,
+        Material glow,
         System.Random random)
     {
-        CreateCube(room, "Ground_Slab", new Vector3(0f, -0.5f, 0f),
-            new Vector3(LocationWidth, 1f, LocationDepth), floor);
-        CreateCube(room, "Route_Inlay", new Vector3(0f, 0.08f, 0f),
-            new Vector3(5f, 0.15f, LocationDepth - 6f), route);
-
-        List<Opening> openings = GetOpenings(node, nodes);
-        CreateWalls(room, openings, walls);
-        CreateSupportColumns(room, structure);
-        CreateUpperLevel(room, structure);
-        CreateRoomDetails(room, node, props, random);
+        // Encounter territories are logical trigger volumes over one continuous physical floor.
+        CreateCube(room, "Territory_Route_Marker", new Vector3(0f, 0.035f, 0f),
+            new Vector3(2.4f, 0.07f, LocationDepth - 18f), route);
+        CreateOpenTerritoryArchitecture(room, node, structure, props, glow, random);
+        CreateTerritoryIdentity(room, node, route, signal: props);
     }
 
-    private static List<Opening> GetOpenings(FloorMapNode node, List<FloorMapNode> nodes)
+    private void CreateOpenTerritoryArchitecture(
+        Transform room, FloorMapNode node, Material structure, Material props, Material glow, System.Random random)
     {
-        var openings = new List<Opening>();
-        foreach (int connectedId in node.Connections)
-        {
-            FloorMapNode connected = nodes[connectedId];
-            float dx = (connected.Lane - node.Lane) * LaneSpacing;
-            float dz = (connected.Row - node.Row) * RowSpacing;
-            float xTime = Mathf.Abs(dx) < 0.001f ? float.PositiveInfinity : 35f / Mathf.Abs(dx);
-            float zTime = Mathf.Abs(dz) < 0.001f ? float.PositiveInfinity : 26f / Mathf.Abs(dz);
-
-            if (xTime < zTime)
-            {
-                openings.Add(new Opening(
-                    dx < 0f ? OpeningSide.West : OpeningSide.East,
-                    Mathf.Clamp(dz * xTime, -LocationDepth * 0.5f + DoorWidth, LocationDepth * 0.5f - DoorWidth)));
-            }
-            else
-            {
-                openings.Add(new Opening(
-                    dz < 0f ? OpeningSide.South : OpeningSide.North,
-                    Mathf.Clamp(dx * zTime, -LocationWidth * 0.5f + DoorWidth, LocationWidth * 0.5f - DoorWidth)));
-            }
-        }
-
-        return openings;
-    }
-
-    private void CreateWalls(Transform room, List<Opening> openings, Material material)
-    {
-        CreateWallSegments(room, OpeningSide.North, LocationWidth, openings, material);
-        CreateWallSegments(room, OpeningSide.South, LocationWidth, openings, material);
-        CreateWallSegments(room, OpeningSide.East, LocationDepth, openings, material);
-        CreateWallSegments(room, OpeningSide.West, LocationDepth, openings, material);
-    }
-
-    private void CreateWallSegments(
-        Transform room,
-        OpeningSide side,
-        float wallLength,
-        List<Opening> openings,
-        Material material)
-    {
-        var centers = new List<float>();
-        foreach (Opening opening in openings)
-        {
-            if (opening.Side == side)
-                centers.Add(opening.Offset);
-        }
-        centers.Sort();
-
-        float cursor = -wallLength * 0.5f;
-        float wallPosition = side == OpeningSide.North
-            ? LocationDepth * 0.5f
-            : side == OpeningSide.South
-                ? -LocationDepth * 0.5f
-                : side == OpeningSide.East
-                    ? LocationWidth * 0.5f
-                    : -LocationWidth * 0.5f;
-
-        foreach (float center in centers)
-        {
-            float openingStart = Mathf.Max(cursor, center - DoorWidth * 0.5f);
-            CreateWallSegment(room, side, cursor, openingStart, wallPosition, material);
-            cursor = Mathf.Max(cursor, center + DoorWidth * 0.5f);
-        }
-
-        CreateWallSegment(room, side, cursor, wallLength * 0.5f, wallPosition, material);
-    }
-
-    private void CreateWallSegment(
-        Transform room,
-        OpeningSide side,
-        float start,
-        float end,
-        float wallPosition,
-        Material material)
-    {
-        float length = end - start;
-        if (length <= 0.1f)
-            return;
-
-        Vector3 position;
-        Vector3 scale;
-        if (side == OpeningSide.North || side == OpeningSide.South)
-        {
-            position = new Vector3((start + end) * 0.5f, 4f, wallPosition);
-            scale = new Vector3(length, 8f, 3f);
-        }
-        else
-        {
-            position = new Vector3(wallPosition, 4f, (start + end) * 0.5f);
-            scale = new Vector3(3f, 8f, length);
-        }
-
-        CreateCube(room, $"Boundary_{side}_{start:F0}", position, scale, material);
-    }
-
-    private void CreateSupportColumns(Transform room, Material material)
-    {
-        for (int x = -1; x <= 1; x += 2)
-        {
-            for (int z = -1; z <= 1; z += 2)
-            {
-                CreateCube(room, $"Support_{x}_{z}", new Vector3(x * 29f, 4f, z * 20f),
-                    new Vector3(2.5f, 8f, 2.5f), material);
-            }
-        }
-    }
-
-    private void CreateUpperLevel(Transform room, Material material)
-    {
-        for (int side = -1; side <= 1; side += 2)
-        {
-            float x = side * 27f;
-            CreateCube(room, side < 0 ? "West_Upper_Platform" : "East_Upper_Platform",
-                new Vector3(x, 8.35f, 0f),
-                new Vector3(12f, 0.7f, LocationDepth - 6f), material);
-
-            CreateCube(room, side < 0 ? "West_Upper_Rail" : "East_Upper_Rail",
-                new Vector3(side * 20.5f, 10f, 0f),
-                new Vector3(0.35f, 2.6f, LocationDepth - 6f), material);
-        }
-
-        var ramp = CreateCube(room, "Upper_Ramp", new Vector3(-23f, 4.1f, -5f),
-            new Vector3(6f, 0.6f, 28f), material);
-        ramp.transform.localRotation = Quaternion.Euler(-17f, 0f, 0f);
-    }
-
-    private void CreateRoomDetails(Transform room, FloorMapNode node, Material material, System.Random random)
-    {
-        if (node.Type == FloorRoomType.Boss)
-        {
-            CreateCube(room, "Boss_Platform", new Vector3(0f, 0.25f, 5f),
-                new Vector3(18f, 0.5f, 18f), CreateMaterial("Boss_Platform", MeralgorePalette.Boss));
-        }
-
+        // Keep the central combat lane readable and mostly unobstructed.
         for (int i = 0; i < 3; i++)
         {
-            float x = random.Next(0, 2) == 0 ? -1f : 1f;
-            float z = random.Next(-16, 17);
-            float size = random.Next(3, 7);
-            CreateCube(room, $"Industrial_Block_{i}", new Vector3(x * random.Next(16, 25), size, z),
-                new Vector3(size, size * 2f, size), material);
+            float x = (float)(random.NextDouble() * 112f - 56f);
+            float z = (float)(random.NextDouble() * 92f - 46f);
+            if (Mathf.Abs(x) < 17f && Mathf.Abs(z) < 20f) continue;
+            float width = random.Next(5, 13);
+            float height = random.Next(3, 10);
+            CreateCube(room, $"Combat_Cover_{i:00}", new Vector3(x, height * 0.5f, z),
+                new Vector3(width, height, random.Next(4, 10)), props);
         }
+
+        // Two elevated side routes, with long ramps rather than tiny room balconies.
+        for (int side = -1; side <= 1; side += 2)
+        {
+            float x = side * 53f;
+            CreateCube(room, side < 0 ? "West_Transit_Deck" : "East_Transit_Deck",
+                new Vector3(x, 12f, 0f), new Vector3(28f, 1.2f, 190f), structure);
+            GameObject deckLight = CreateCube(room, side < 0 ? "West_Deck_Light" : "East_Deck_Light",
+                new Vector3(x, 12.68f, 0f), new Vector3(0.28f, 0.12f, 176f), glow);
+            DisableCollider(deckLight);
+            CreateRampBetween(room, side < 0 ? "West_Access_Ramp" : "East_Access_Ramp",
+                new Vector3(side * 13f, 0.4f, -72f),
+                new Vector3(side * 53f, 12f, -18f), 18f, structure);
+        }
+
+        // Each territory gets a different large-scale architectural signature.
+        switch (node.Id % 4)
+        {
+            case 0:
+                CreateCube(room, "Variant_Industrial_Gantry", new Vector3(0f, 25f, 30f),
+                    new Vector3(118f, 3f, 9f), structure);
+                CreateCube(room, "Variant_Gantry_Hanger", new Vector3(42f, 17f, 30f),
+                    new Vector3(8f, 22f, 8f), props);
+                break;
+            case 1:
+                CreateCube(room, "Variant_Central_Transit", new Vector3(-12f, 21f, 0f),
+                    new Vector3(12f, 1.2f, 112f), structure);
+                CreateCube(room, "Variant_Suspended_Mass", new Vector3(35f, 42f, 18f),
+                    new Vector3(34f, 8f, 30f), props);
+                break;
+            case 2:
+                CreateCube(room, "Variant_Cross_Transit", new Vector3(0f, 16f, 26f),
+                    new Vector3(112f, 1.2f, 12f), structure);
+                CreateCube(room, "Variant_Transfer_Platform", new Vector3(-35f, 29f, -28f),
+                    new Vector3(34f, 2f, 28f), props);
+                break;
+            default:
+                CreateCube(room, "Variant_Overpass_A", new Vector3(-28f, 24f, 12f),
+                    new Vector3(12f, 2f, 100f), structure);
+                CreateCube(room, "Variant_Overpass_B", new Vector3(28f, 34f, -20f),
+                    new Vector3(12f, 2f, 76f), props);
+                break;
+        }
+
+        // Massive supports rise well above the playable deck and visually connect to the upper void.
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (int depth = -1; depth <= 1; depth += 2)
+            {
+                float x = side * 82f;
+                float z = depth * 76f;
+                CreateCube(room, $"Megastructure_Pylon_{side}_{depth}",
+                    new Vector3(x, 48f, z), new Vector3(11f, 96f, 11f), structure);
+            }
+
+            // High side girders frame the space without roofing over the combat area.
+            CreateCube(room, side < 0 ? "West_Upper_Girder" : "East_Upper_Girder",
+                new Vector3(side * 82f, 96f, 0f), new Vector3(11f, 5f, 184f), structure);
+        }
+
+        // Suspended machinery overhead. Deliberately discontinuous: never cap the whole arena.
+        CreateCube(room, "Overhead_Machinery", new Vector3(-38f, 52f, 12f),
+            new Vector3(52f, 6f, 20f), structure);
+
+        if (node.Type == FloorRoomType.Boss)
+        {
+            CreateCube(room, "Boss_Engagement_Ring", new Vector3(0f, 0.18f, 0f),
+                new Vector3(54f, 0.16f, 54f), props);
+            CreateCube(room, "Boss_Reactor_Spine", new Vector3(0f, 23f, 47f),
+                new Vector3(34f, 46f, 9f), structure);
+        }
+    }
+
+    private static GameObject CreateRampBetween(
+        Transform parent, string objectName, Vector3 start, Vector3 end, float width, Material material)
+    {
+        Vector3 delta = end - start;
+        GameObject ramp = CreateCube(parent, objectName, (start + end) * 0.5f,
+            new Vector3(width, 1.5f, delta.magnitude), material);
+        ramp.transform.localRotation = Quaternion.LookRotation(delta.normalized, Vector3.up);
+        return ramp;
+    }
+
+    private void CreateMegastructureBackdrop(
+        Transform parent, int maxRow, Material walls, Material structure, Material glow, System.Random random)
+    {
+        float runLength = maxRow * RowSpacing;
+
+        // Mid-distance architecture creates a readable second spatial plane.
+        // Keep every large silhouette outside the playable bounds so it never feels like a wall around the arena.
+        for (int i = 0; i < 14; i++)
+        {
+            int side = i % 2 == 0 ? -1 : 1;
+            float progress = i / 13f;
+            float z = -140f + (runLength + 280f) * progress + random.Next(-55, 56);
+            float x = side * random.Next(345, 455);
+            float height = random.Next(150, 330);
+            float width = random.Next(18, 38);
+            GameObject monolith = CreateCube(parent, $"Midground_Monolith_{i:00}",
+                new Vector3(x, height * 0.5f, z),
+                new Vector3(width, height, random.Next(55, 115)), i % 3 == 0 ? walls : structure);
+            DisableCollider(monolith);
+
+            if (i % 2 == 0)
+            {
+                GameObject signalSpine = CreateCube(parent, $"Midground_Signal_Spine_{i:00}",
+                    new Vector3(x - side * (width * 0.5f + 0.2f), height * 0.55f, z),
+                    new Vector3(0.45f, height * 0.72f, 1.1f), glow);
+                DisableCollider(signalSpine);
+            }
+        }
+
+        // A continuous skyline begins far beyond the playable perimeter and follows the whole floor.
+        for (int i = 0; i < 22; i++)
+        {
+            int side = i % 2 == 0 ? -1 : 1;
+            float progress = i / 21f;
+            float z = -240f + (runLength + 480f) * progress + random.Next(-70, 71);
+            float x = side * random.Next(470, 850);
+            float height = random.Next(260, 620);
+            float width = random.Next(28, 76);
+            GameObject tower = CreateCube(parent, $"Distant_Megastructure_Tower_{i:00}",
+                new Vector3(x, height * 0.5f, z),
+                new Vector3(width, height, width * random.Next(2, 5)),
+                i % 4 == 0 ? walls : structure);
+            tower.transform.localRotation = Quaternion.Euler(0f, random.Next(0, 180), 0f);
+            DisableCollider(tower);
+        }
+
+        for (int i = 0; i < 8; i++)
+        {
+            int side = i % 2 == 0 ? -1 : 1;
+            float z = -180f + (runLength + 360f) * (i / 7f);
+            float x = side * random.Next(760, 1050);
+            float height = random.Next(340, 720);
+            GameObject shaft = CreateCube(parent, $"Distant_Giant_Shaft_{i:00}",
+                new Vector3(x, height * 0.5f, z),
+                new Vector3(random.Next(28, 54), height, random.Next(28, 54)), walls);
+            DisableCollider(shaft);
+        }
+
+        for (int i = 0; i < 7; i++)
+        {
+            float progress = i / 6f;
+            float z = -120f + (runLength + 240f) * progress;
+            float y = random.Next(240, 520);
+            GameObject bridge = CreateCube(parent, $"Distant_Transit_Span_{i:00}",
+                new Vector3(0f, y, z),
+                new Vector3(random.Next(1100, 1650), random.Next(10, 22), random.Next(24, 44)), structure);
+            bridge.transform.localRotation = Quaternion.Euler(0f, random.Next(-5, 6), 0f);
+            DisableCollider(bridge);
+
+            GameObject bridgeSignal = CreateCube(parent, $"Distant_Transit_Span_Light_{i:00}",
+                new Vector3(0f, y - 5.8f, z),
+                new Vector3(900f, 0.35f, 0.55f), glow);
+            DisableCollider(bridgeSignal);
+        }
+
+        for (int i = 0; i < 5; i++)
+        {
+            float z = -200f + runLength * (i / 4f);
+            GameObject truss = CreateCube(parent, $"Distant_Upper_Truss_{i:00}",
+                new Vector3(0f, 520f + random.Next(-50, 51), z),
+                new Vector3(1450f, random.Next(12, 24), random.Next(18, 34)), walls);
+            DisableCollider(truss);
+        }
+    }
+
+    private static void CreatePlayablePerimeterFence(
+        Transform parent, float floorWidth, float floorLength, float floorCenterZ, Material material)
+    {
+        const float fenceHeight = 5.5f;
+        const float sideInset = 1.5f;
+        const float barSpacing = 1.25f;
+        const float postSpacing = 12f;
+        const float railThickness = 0.42f;
+
+        float halfWidth = floorWidth * 0.5f;
+        float halfLength = floorLength * 0.5f;
+        float minZ = floorCenterZ - halfLength + sideInset;
+        float maxZ = floorCenterZ + halfLength - sideInset;
+        float minX = -halfWidth + sideInset;
+        float maxX = halfWidth - sideInset;
+        float sideLength = maxZ - minZ;
+        float endLength = maxX - minX;
+        float centerY = fenceHeight * 0.5f;
+
+        var vertices = new List<Vector3>();
+        var triangles = new List<int>();
+
+        // Side panels: three continuous rails, vertical bars and reinforced posts.
+        for (int side = -1; side <= 1; side += 2)
+        {
+            float x = side * (halfWidth - sideInset);
+            AddFenceBox(vertices, triangles, new Vector3(x, 0.35f, floorCenterZ),
+                new Vector3(0.7f, 0.7f, sideLength));
+            AddFenceBox(vertices, triangles, new Vector3(x, 2.65f, floorCenterZ),
+                new Vector3(railThickness, 0.38f, sideLength));
+            AddFenceBox(vertices, triangles, new Vector3(x, fenceHeight - 0.25f, floorCenterZ),
+                new Vector3(0.7f, 0.5f, sideLength));
+
+            int barCount = Mathf.CeilToInt(sideLength / barSpacing);
+            for (int i = 0; i <= barCount; i++)
+            {
+                float z = minZ + Mathf.Min(i * barSpacing, sideLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.24f, fenceHeight - 0.8f, 0.8f));
+            }
+
+            int postCount = Mathf.CeilToInt(sideLength / postSpacing);
+            for (int i = 0; i <= postCount; i++)
+            {
+                float z = minZ + Mathf.Min(i * postSpacing, sideLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.72f, fenceHeight, 0.72f));
+            }
+        }
+
+        // End panels close the playable perimeter.
+        foreach (float z in new[] { minZ, maxZ })
+        {
+            AddFenceBox(vertices, triangles, new Vector3(0f, 0.35f, z),
+                new Vector3(endLength, 0.7f, 0.7f));
+            AddFenceBox(vertices, triangles, new Vector3(0f, 2.65f, z),
+                new Vector3(endLength, 0.38f, railThickness));
+            AddFenceBox(vertices, triangles, new Vector3(0f, fenceHeight - 0.25f, z),
+                new Vector3(endLength, 0.5f, 0.7f));
+
+            int barCount = Mathf.CeilToInt(endLength / barSpacing);
+            for (int i = 0; i <= barCount; i++)
+            {
+                float x = minX + Mathf.Min(i * barSpacing, endLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.8f, fenceHeight - 0.8f, 0.24f));
+            }
+
+            int postCount = Mathf.CeilToInt(endLength / postSpacing);
+            for (int i = 0; i <= postCount; i++)
+            {
+                float x = minX + Mathf.Min(i * postSpacing, endLength);
+                AddFenceBox(vertices, triangles, new Vector3(x, centerY, z),
+                    new Vector3(0.72f, fenceHeight, 0.72f));
+            }
+        }
+
+        var fenceMesh = new Mesh
+        {
+            name = "Industrial_Perimeter_Fence_Mesh",
+            indexFormat = UnityEngine.Rendering.IndexFormat.UInt32
+        };
+        fenceMesh.SetVertices(vertices);
+        fenceMesh.SetTriangles(triangles, 0);
+        fenceMesh.RecalculateNormals();
+        fenceMesh.RecalculateBounds();
+
+        var fenceObject = new GameObject("Playable_Perimeter_Fence");
+        fenceObject.transform.SetParent(parent, false);
+        int groundLayer = LayerMask.NameToLayer("Ground");
+        fenceObject.layer = groundLayer >= 0 ? groundLayer : 0;
+        fenceObject.AddComponent<MeshFilter>().sharedMesh = fenceMesh;
+        fenceObject.AddComponent<MeshRenderer>().sharedMaterial = material;
+        fenceObject.AddComponent<MeshCollider>().sharedMesh = fenceMesh;
+    }
+
+    private static void AddFenceBox(
+        List<Vector3> vertices, List<int> triangles, Vector3 center, Vector3 size)
+    {
+        Vector3 half = size * 0.5f;
+        int start = vertices.Count;
+
+        vertices.Add(center + new Vector3(-half.x, -half.y, -half.z));
+        vertices.Add(center + new Vector3( half.x, -half.y, -half.z));
+        vertices.Add(center + new Vector3( half.x,  half.y, -half.z));
+        vertices.Add(center + new Vector3(-half.x,  half.y, -half.z));
+        vertices.Add(center + new Vector3(-half.x, -half.y,  half.z));
+        vertices.Add(center + new Vector3( half.x, -half.y,  half.z));
+        vertices.Add(center + new Vector3( half.x,  half.y,  half.z));
+        vertices.Add(center + new Vector3(-half.x,  half.y,  half.z));
+
+        int[] boxTriangles =
+        {
+            0, 2, 1, 0, 3, 2,
+            4, 5, 6, 4, 6, 7,
+            0, 1, 5, 0, 5, 4,
+            3, 7, 6, 3, 6, 2,
+            0, 4, 7, 0, 7, 3,
+            1, 2, 6, 1, 6, 5
+        };
+
+        for (int i = 0; i < boxTriangles.Length; i++)
+            triangles.Add(start + boxTriangles[i]);
+    }
+
+    private static void DisableCollider(GameObject target)
+    {
+        Collider targetCollider = target.GetComponent<Collider>();
+        if (targetCollider != null)
+            targetCollider.enabled = false;
+    }
+
+    private void CreateTerritoryIdentity(Transform room, FloorMapNode node, Material route, Material signal)
+    {
+        // A simple monumental marker makes the district legible without enclosing it.
+        CreateCube(room, "District_Signature_Pillar",
+            new Vector3(0f, 16f, 62f), new Vector3(8f, 32f, 5f),
+            node.Type == FloorRoomType.Boss ? signal : route);
     }
 
     private void CreateLink(
@@ -300,29 +484,98 @@ public class Chapter1Floor1Generator : MonoBehaviour
         FloorMapNode fromNode,
         FloorMapNode toNode,
         FloorMapRoom[] rooms,
-        Material routeMaterial,
         Material signalMaterial)
     {
         Vector3 delta = to - from;
-        float distance = delta.magnitude;
         Vector3 direction = delta.normalized;
         Vector3 midpoint = (from + to) * 0.5f;
-        float connectorLength = Mathf.Max(14f, distance - 84f);
 
+        // The global floor already connects every district. Only a broad combat barrier
+        // remains for encounter locking; there are no narrow walkways or guardrails.
         GameObject link = new GameObject($"Link_{fromNode.Id + 1:00}_{toNode.Id + 1:00}");
         link.transform.SetParent(transform, false);
         link.transform.localPosition = new Vector3(midpoint.x, 0.05f, midpoint.z);
         link.transform.localRotation = Quaternion.LookRotation(direction, Vector3.up);
 
-        CreateCube(link.transform, "Walkway", Vector3.zero,
-            new Vector3(DoorWidth, 0.25f, connectorLength), routeMaterial);
-
         GameObject gateObject = CreateCube(link.transform, "Combat_Gate",
-            new Vector3(0f, 4f, 0f), new Vector3(DoorWidth, 8f, 0.8f), signalMaterial);
+            new Vector3(0f, 11f, 0f), new Vector3(220f, 22f, 1.5f), signalMaterial);
         gateObject.SetActive(false);
         FloorMapLink gate = gateObject.AddComponent<FloorMapLink>();
         rooms[fromNode.Id].AddLink(gate);
         rooms[toNode.Id].AddLink(gate);
+    }
+
+    private Material CreateEmissiveMaterial(string materialName, Color color, float intensity)
+    {
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+        if (shader == null)
+            return null;
+
+        var material = new Material(shader) { name = materialName };
+        if (material.HasProperty("_BaseColor"))
+            material.SetColor("_BaseColor", color);
+        if (material.HasProperty("_Color"))
+            material.SetColor("_Color", color);
+        if (material.HasProperty("_EmissionColor"))
+        {
+            material.SetColor("_EmissionColor", color * intensity);
+            material.EnableKeyword("_EMISSION");
+        }
+
+        _materials.Add(material);
+        return material;
+    }
+
+    private void CreateAtmosphere(int maxRow)
+    {
+        // Cold atmospheric perspective: preserve the near combat space and
+        // progressively dissolve the middle and far architectural layers.
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = new Color(0.36f, 0.40f, 0.42f, 1f);
+        // Keep the first 60-80 metres readable, then strongly fade distant megastructure.
+        RenderSettings.fogDensity = 0.0028f;
+
+        // The level spans well beyond Unity's common default camera clipping distance.
+        Camera[] sceneCameras = FindObjectsByType<Camera>(FindObjectsSortMode.None);
+        foreach (Camera sceneCamera in sceneCameras)
+            sceneCamera.farClipPlane = Mathf.Max(sceneCamera.farClipPlane, 4000f);
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.ambientLight = new Color(0.19f, 0.22f, 0.24f, 1f);
+        RenderSettings.ambientIntensity = 1f;
+        RenderSettings.reflectionIntensity = 0.18f;
+
+        var lightingRoot = new GameObject("Megastructure_Atmospheric_Lighting");
+        lightingRoot.transform.SetParent(transform, false);
+
+        var keyObject = new GameObject("Distant_Diffuse_Key_Light");
+        keyObject.transform.SetParent(lightingRoot.transform, false);
+        keyObject.transform.localRotation = Quaternion.Euler(32f, -28f, 0f);
+        Light keyLight = keyObject.AddComponent<Light>();
+        keyLight.type = LightType.Directional;
+        keyLight.color = new Color(0.72f, 0.81f, 0.86f);
+        keyLight.intensity = 0.55f;
+        keyLight.shadows = LightShadows.None;
+        RenderSettings.sun = keyLight;
+
+        int lightCount = Mathf.Max(4, maxRow + 1);
+        for (int i = 0; i < lightCount; i++)
+        {
+            float z = i * RowSpacing + RowSpacing * 0.5f;
+            float side = i % 2 == 0 ? -1f : 1f;
+            var lightObject = new GameObject($"Cold_Ambient_Source_{i:00}");
+            lightObject.transform.SetParent(lightingRoot.transform, false);
+            lightObject.transform.localPosition = new Vector3(side * 112f, 58f, z);
+
+            Light areaLight = lightObject.AddComponent<Light>();
+            areaLight.type = LightType.Point;
+            areaLight.color = new Color(0.62f, 0.82f, 0.79f);
+            areaLight.intensity = 950f;
+            areaLight.range = 145f;
+            areaLight.shadows = LightShadows.None;
+        }
     }
 
     private Material CreateMaterial(string materialName, Color color)
@@ -390,23 +643,4 @@ public class Chapter1Floor1Generator : MonoBehaviour
         return cube;
     }
 
-    private enum OpeningSide
-    {
-        North,
-        South,
-        East,
-        West
-    }
-
-    private readonly struct Opening
-    {
-        public readonly OpeningSide Side;
-        public readonly float Offset;
-
-        public Opening(OpeningSide side, float offset)
-        {
-            Side = side;
-            Offset = offset;
-        }
-    }
 }

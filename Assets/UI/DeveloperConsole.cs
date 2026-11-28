@@ -391,12 +391,12 @@ public class DeveloperConsole : MonoBehaviour
 
     private static PlayerMovement FindPlayer()
     {
-        return FindObjectOfType<PlayerMovement>();
+        return UnityEngine.Object.FindAnyObjectByType<PlayerMovement>();
     }
 
     private static Transform FindTransform(string name)
     {
-        foreach (Transform transform in FindObjectsOfType<Transform>(true))
+        foreach (Transform transform in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             if (transform.name == name)
                 return transform;

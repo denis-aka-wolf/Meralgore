@@ -3,10 +3,6 @@ using UnityEngine;
 public class Chapter1Floor1Bootstrap : MonoBehaviour
 {
     [SerializeField] private Transform playerSpawn;
-    [SerializeField] private float fallLimitY = -8f;
-    [SerializeField] private float sideLimit = 115f;
-    [SerializeField] private float backLimitZ = -35f;
-    [SerializeField] private float forwardLimitZ = 710f;
 
     private Vector3 _spawnPosition;
     private Quaternion _spawnRotation;
@@ -36,22 +32,6 @@ public class Chapter1Floor1Bootstrap : MonoBehaviour
                 return child;
         }
         return null;
-    }
-
-    private void Update()
-    {
-        if (_player == null)
-            return;
-
-        Vector3 position = _player.transform.position;
-        bool outsideMap =
-            position.y < fallLimitY ||
-            Mathf.Abs(position.x) > sideLimit ||
-            position.z < backLimitZ ||
-            position.z > forwardLimitZ;
-
-        if (outsideMap)
-            TeleportPlayerToStart();
     }
 
     private void TeleportPlayerToStart()
