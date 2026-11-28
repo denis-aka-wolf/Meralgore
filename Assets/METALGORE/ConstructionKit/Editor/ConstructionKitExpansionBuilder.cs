@@ -23,7 +23,7 @@ public sealed class ConstructionKitExpansionBuilder : EditorWindow
 
     private Material steel, dark, concrete, white, red;
 
-    [MenuItem("Tools/METALGORE/Construction Kit/Generate Expansion v0.2")]
+    [MenuItem("Tools/METALGORE/Construction Kit/Expansion Module Builder")]
     private static void Open() => GetWindow<ConstructionKitExpansionBuilder>("METALGORE Expansion");
 
     private void OnGUI()
