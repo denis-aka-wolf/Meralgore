@@ -83,7 +83,7 @@ public sealed class ConstructionKitGreyboxBuilder : EditorWindow
         AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
         DestroyImmediate(builder);
         Debug.Log($"METALGORE Construction Kit: generated {modules.Count} module Prefabs and Arena_Greybox_Preview.");
-        EditorUtility.DisplayDialog("METALGORE Kit",$"Generated {modules.Count} modules and Arena_Greybox_Preview.\n\n{Root}","OK");
+        if(showDialog) EditorUtility.DisplayDialog("METALGORE Kit",$"Generated {modules.Count} modules and Arena_Greybox_Preview.\n\n{Root}","OK");
     }
 
     private static void Folder(string parent,string child)
