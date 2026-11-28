@@ -396,7 +396,7 @@ public class DeveloperConsole : MonoBehaviour
 
     private static Transform FindTransform(string name)
     {
-        foreach (Transform transform in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectSortMode.None))
+        foreach (Transform transform in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             if (transform.name == name)
                 return transform;
